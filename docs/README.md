@@ -12,7 +12,8 @@ lista de materiales, el proceso de construcción y la documentación del softwar
 | Saber **qué comprar** y cuánto cuesta | [Materiales](materiales.md) |
 | Saber **cómo se construye**, en qué orden y cuántas horas | [Proceso de elaboración](proceso-de-elaboracion.md) y [Guía de construcción](construccion/README.md) |
 | **Nunca he hecho esto**: conceptos, programas y paso a paso explicados desde cero | [Guía para principiantes](principiantes/README.md) |
-| Entender **por qué** motor detrás y cola convencional | [Decisiones de diseño](decisiones-de-diseno.md) |
+| Entender **por qué** motor detrás y cola convencional (y por qué no cola en V) | [Decisiones de diseño](decisiones-de-diseno.md) |
+| Ver la **geometría final** del modelo (fuselaje, cola y ángulos del ala) y qué está medido | [9.2c Modelo OpenVSP](construccion/9.2c-modelo-openvsp.md) |
 | Descargar **ArduPilot**, simular y configurar la controladora | [ArduPilot](ardupilot.md) |
 | Ver qué hay que **resolver antes de comprar o volar** | [Discrepancias y pendientes](discrepancias-y-pendientes.md) |
 

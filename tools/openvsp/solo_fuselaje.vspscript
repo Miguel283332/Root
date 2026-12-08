@@ -1,0 +1,14 @@
+// Exporta solo el fuselaje del avion_base.vsp3 guardado (en memoria; no modifica el archivo).
+void main()
+{
+    ReadVSPFile( "avion_base.vsp3" );
+    array<string> nombres = { "Ala", "Empenaje_H", "Empenaje_V" };
+    for ( uint i = 0; i < nombres.size(); i++ )
+    {
+        array<string> ids = FindGeomsWithName( nombres[i] );
+        for ( uint j = 0; j < ids.size(); j++ ) { DeleteGeom( ids[j] ); }
+    }
+    Update();
+    ExportFile( "fuselaje_check.stl", SET_ALL, EXPORT_STL );
+    Print( "ok" );
+}

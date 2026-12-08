@@ -10,7 +10,7 @@ estimaciones de primera aproximación que hay que validar en XFLR5/OpenVSP.
 | Decisión | Recomendación | Por qué, en una línea |
 |---|---|---|
 | Motor | **Detrás (pusher), como el MQ-9** — pero solo si se diseña el despegue para él (abajo) | Morro libre para batería/cámara y silueta MQ-9; la hélice en cola es el punto delicado |
-| Cola | **Convencional (horizontal + vertical)** para el Mk. 1; **V invertida** como mejora del Mk. 2 | Mínimo riesgo y ArduPilot la trae resuelta; la V no ahorra superficie |
+| Cola | **Convencional (horizontal + vertical trapezoidal)**. **V invertida descartada** | Las superficies bajo el botalón exigen un tren más largo y pesado, y la V no ahorra superficie (§4) |
 | Cola en T | **No** | Aleta pesada y flexible en foam, riesgo de entrada en pérdida profunda y no es del MQ-9 |
 | Ala | **Incidencia de ~4°** (no estaba en el informe) | Con el fuselaje nivelado en crucero el ala ya da la sustentación |
 | Diedro | **Decidir antes de cortar** (2–3° por semiala recomendados para la fase 1) | Sin estabilización electrónica, un ala recta es poco estable en alabeo; ver [S10](discrepancias-y-pendientes.md) |
@@ -91,7 +91,7 @@ Volúmenes de cola del diseño actual (brazo 0,62 m desde el CG):
 
 La cola actual **está bien dimensionada**. Comparación de configuraciones:
 
-| | Convencional (actual) | V invertida (MQ-9) | En T |
+| | Convencional (actual) | V invertida (MQ-9, **descartada**) | En T |
 |---|---|---|---|
 | Parecido al MQ-9 | Poco | **Sí** | No |
 | Superficie necesaria | 0,19 + 0,15 = 0,34 m² | **0,34 m² a ~42°** (igual: no ahorra nada) | ≥ 0,34 m² y aleta más reforzada |
@@ -102,10 +102,28 @@ La cola actual **está bien dimensionada**. Comparación de configuraciones:
 | Riesgo de pérdida profunda | No | No | **Sí** (el estabilizador queda en la estela del ala) |
 | Protección de la hélice | No (añadir aleta ventral) | **Sí**: las superficies inferiores protegen la hélice | No |
 
-**Veredicto.** **Mk. 1: cola convencional + pequeña aleta ventral.** Es lo más seguro para un primer avión de 7 kg
-y no cambia ni una línea del código de ArduPilot. **Mk. 2 (opcional): V invertida**, que es lo que más se
-parece al MQ-9 y da protección natural a la hélice pusher, una vez probado el avión y con el mezclador
-validado en SITL. **T: descartada.**
+**Veredicto.** **Cola convencional + pequeña aleta ventral.** Es lo más seguro para un primer avión de 7 kg
+y no cambia ni una línea del código de ArduPilot. **V invertida: descartada en principio** (antes figuraba como
+mejora opcional del Mk. 2) y **T: descartada**.
+
+**Por qué se descarta la V invertida** (decidido al construir el modelo en OpenVSP, [9.2c](construccion/9.2c-modelo-openvsp.md)):
+
+1. **Las superficies quedan por debajo del botalón.** Para que no toquen el suelo al despegar y aterrizar, el tren
+   tendría que ser más largo y más pesado, justo en un avión que ya tiene poca holgura de hélice (§3).
+2. **No aporta una ventaja significativa**: necesita la misma superficie (0,34 m² a unos 42°) y no ahorra nada.
+3. **Más complejidad**: mezclador en ArduPilot (`VTAIL_OUTPUT`), bisagras y ángulos más difíciles en foam,
+   y control acoplado en cabeceo y guiñada.
+4. **La protección de la hélice** que daba la V ya la cubre la **pequeña aleta ventral** (100 × 100 mm bajo el
+   botalón), que se mantiene.
+
+Solo se reabriría si cambian estos criterios (por ejemplo, un tren ya definido con holgura de sobra).
+
+### Forma del empenaje vertical
+El informe dibujaba un rectángulo de 250 × 600 mm. En el modelo (0,15 m², igual) es un **trapecio** de altura
+0,40 m, cuerda 0,46 → 0,29 m y barrido del borde de ataque de 28°: una altura de 0,60 m sobre un ala de 3 m
+(20 % de la envergadura) era desproporcionada. Con los brazos geométricos de cola (centro aerodinámico al CG)
+quedan **V_H = 0,39** y **V_V = 0,030**, ambos en rango. Detalle y holguras con la hélice en
+[9.2c](construccion/9.2c-modelo-openvsp.md).
 
 ## Qué hay que cambiar en el informe
 
@@ -113,7 +131,9 @@ validado en SITL. **T: descartada.**
 |---|---|
 | 2.1 Geometría | Añadir **incidencia del ala ≈ 4°** y la **aleta ventral** |
 | 2.4 Tren | Holgura de hélice **≥ 70–100 mm** (no 50 mm) y cabeceo de rotación ≤ 5° |
-| 9.2 Diseño | Fijar y comprobar la incidencia en XFLR5/OpenVSP |
+| 9.2 Diseño | Fijar y comprobar la incidencia en XFLR5/OpenVSP. Geometría final del modelo en [9.2c](construccion/9.2c-modelo-openvsp.md) |
+| 2.1 Empenaje vertical | Trapecio de 0,15 m² (altura 0,40 m, cuerda 0,46 → 0,29 m, barrido 28°) en lugar de 250 × 600 mm |
+| 9.4 Fuselaje | Cuerpo fusiforme (150 × 120 mm máximo, cono de cola hasta 40 × 40 mm) con carena sobre el botalón; las cuadernas de cola cambian |
 | 9.4b Tren / 9.9 Vuelos | Comprobar la holgura con el avión inclinado 5° (calzar la cola) |
 | ArduPilot | `TKOFF_LVL_PITCH` = 5 y `TAKEOFF` de la misión a ≤ 5° (hecho) |
 

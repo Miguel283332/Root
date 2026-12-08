@@ -10,6 +10,8 @@ citan desde otras secciones.
 |---|---:|---|---|
 | [9.1 Herramientas, materiales y seguridad](9.1-herramientas-y-seguridad.md) | — | Herramientas, hilo caliente, LiPo | — |
 | [9.2 Diseño con XFLR5 y OpenVSP](9.2-diseno-xflr5-openvsp.md) | 8–10 | Perfil, ala, plantillas 1:1 | CLmax ≥ 1,2; CG 25–30 % MAC |
+| [9.2b Resultados del ala (VLM)](9.2b-resultados-ala-vlm.md) | (incl.) | VLM propio y polar 2D del Clark Y | CLmax ≈ 1,25 (por confirmar en XFLR5) |
+| [9.2c Modelo OpenVSP](9.2c-modelo-openvsp.md) | (incl.) | Geometría final: fuselaje, cola y ángulos del ala | Skinning corregido; incidencia 4° medida |
 | [9.3 Ala](9.3-ala.md) | 14–18 | Corte con hilo caliente, larguero, unión, cubierta | Alabeo ≤ 3 mm; ≤ 0,8 kg |
 | [9.4 Fuselaje, cola y motor](9.4-fuselaje-cola-y-motor.md) | 6–8 | Caja, botalón, empenaje, soporte del motor | Sin holgura; motor alineado (< 1°) |
 | [9.4b Tren de aterrizaje](9.4b-tren-de-aterrizaje.md) | 2–3 | Triciclo fijo, ruedas 80–90 mm | Nivelado; hélice ≥ 50 mm del suelo |

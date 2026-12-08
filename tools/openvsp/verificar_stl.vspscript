@@ -1,0 +1,8 @@
+// Lee avion_base.vsp3 guardado desde la GUI y exporta un STL para medirlo.
+// No modifica el modelo. Ejecutar: vspscript.exe -script verificar_stl.vspscript
+void main()
+{
+    ReadVSPFile( "avion_base.vsp3" );
+    ExportFile( "avion_check.stl", SET_ALL, EXPORT_STL );
+    Print( "STL de verificación: avion_check.stl" );
+}

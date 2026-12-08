@@ -13,14 +13,17 @@
 | Alargamiento (AR)    | 10                              |
 | Perfil               | Clark Y, espesor 12 % (36 mm)   |
 | Hueco del larguero   | 12 mm, a 25 % de cuerda         |
-| Longitud de fuselaje | ~1,5 m                          |
+| Longitud de fuselaje | 1,40 m (cuerpo de 900 mm + botalón de 500 mm) |
+| Sección del fuselaje (añadido) | fusiforme, máximo 150 × 120 mm; cono de cola hasta 40 × 40 mm (ver [9.2c](construccion/9.2c-modelo-openvsp.md)) |
 | Empenaje horizontal  | ~0,19 m2 (0,60 × 0,32 m)        |
-| Empenaje vertical    | ~0,15 m2 (0,25 × 0,60 m)        |
+| Empenaje vertical    | ~0,15 m2, trapecio: altura 0,40 m, cuerda 0,46 → 0,29 m, barrido 28° (el informe decía 0,25 × 0,60 m; ver [9.2c](construccion/9.2c-modelo-openvsp.md)) |
 | Hélice               | pusher, en la cola del fuselaje |
 | Incidencia del ala (añadido) | ≈ 4° (ver [Decisiones de diseño](decisiones-de-diseno.md)) |
 | Aleta ventral (añadido) | pequeña, bajo la cola: protege la hélice pusher |
 
 Son dimensiones de partida. Valídalas con XFLR5 y OpenVSP (guía en la sección 9.2).
+
+> ⚠ **Nota del repositorio:** al construir el modelo en OpenVSP cambiaron la forma del fuselaje (de caja recta a fusiforme) y el empenaje vertical (de rectángulo a trapecio). La cola en V invertida del MQ-9 se **descarta** (tren más largo y pesado, sin ventaja de superficie): [Decisiones de diseño](decisiones-de-diseno.md) y [9.2c](construccion/9.2c-modelo-openvsp.md).
 
 ## 2.2 Distribución de pesos y centro de gravedad (CG)
 

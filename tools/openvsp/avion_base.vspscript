@@ -1,0 +1,50 @@
+// Modelo base del dron reforestador (guía 9.2, paso 5). Dimensiones en metros.
+// Ejecutar: vspscript.exe -script avion_base.vspscript   (ver tools/openvsp/README.md)
+//
+// ATENCION: BORRADOR DESACTUALIZADO. El modelo real es avion_base.vsp3, editado a mano en OpenVSP
+// (fuselaje fusiforme, vertical trapezoidal, incidencia 4 grados...). Ejecutar este script SOBRESCRIBE
+// avion_base.vsp3 y se pierden esos cambios. Ver docs/construccion/9.2c-modelo-openvsp.md.
+
+void main()
+{
+    // Ala: 3000 x 300 mm, sin torsión, sin diedro, sin barrido
+    string ala = AddGeom( "WING" );
+    SetGeomName( ala, "Ala" );
+    SetParmVal( ala, "TotalSpan", "WingGeom", 3.0 );
+    SetParmVal( ala, "Root_Chord", "XSec_1", 0.30 );
+    SetParmVal( ala, "Tip_Chord", "XSec_1", 0.30 );
+    SetParmVal( ala, "X_Rel_Location", "XForm", 0.0 );   // borde de ataque en x = 0
+    SetParmVal( ala, "Y_Rel_Location", "XForm", 0.0 );
+    SetParmVal( ala, "Z_Rel_Location", "XForm", 0.0 );
+    SetParmVal( ala, "Twist", "XSec_1", 0.0 );
+
+    // Empenaje horizontal: 600 x 320 mm (envergadura x cuerda), borde de ataque en x = 0.55
+    string eh = AddGeom( "WING" );
+    SetGeomName( eh, "Empenaje_H" );
+    SetParmVal( eh, "TotalSpan", "WingGeom", 0.60 );
+    SetParmVal( eh, "Root_Chord", "XSec_1", 0.32 );
+    SetParmVal( eh, "Tip_Chord", "XSec_1", 0.32 );
+    SetParmVal( eh, "X_Rel_Location", "XForm", 0.55 );
+
+    // Empenaje vertical: 250 mm de cuerda, 600 mm de altura. Se modela como ala girada 90°.
+    string ev = AddGeom( "WING" );
+    SetGeomName( ev, "Empenaje_V" );
+    SetParmVal( ev, "TotalSpan", "WingGeom", 0.60 );
+    SetParmVal( ev, "Root_Chord", "XSec_1", 0.25 );
+    SetParmVal( ev, "Tip_Chord", "XSec_1", 0.25 );
+    SetParmVal( ev, "X_Rel_Location", "XForm", 0.55 );
+    SetParmVal( ev, "X_Rel_Rotation", "XForm", 90.0 );
+
+    // Fuselaje: 1400 mm incluido el motor, morro en x = -0.25
+    string fu = AddGeom( "FUSELAGE" );
+    SetGeomName( fu, "Fuselaje" );
+    SetParmVal( fu, "Length", "Design", 1.40 );
+    SetParmVal( fu, "X_Rel_Location", "XForm", -0.25 );
+    // Secciones transversales (3 por defecto): NO se fijan por script, se ajustan en la GUI
+    // (pestaña XSec del fuselaje). Ver README.
+
+    Update();
+    WriteVSPFile( "avion_base.vsp3", SET_ALL );
+    ExportFile( "avion_base.stl", SET_ALL, EXPORT_STL );
+    Print( "Modelo base guardado: avion_base.vsp3 y avion_base.stl" );
+}
