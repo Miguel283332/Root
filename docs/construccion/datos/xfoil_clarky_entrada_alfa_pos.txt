@@ -1,0 +1,28 @@
+PLOP
+G F
+
+LOAD clarky.dat
+CLARKY
+PANE
+OPER
+VISC 260000
+MACH 0
+VPAR
+N 9
+
+ITER 500
+PACC
+polar_pos.txt
+
+ASEQ 0 18 0.5
+PACC
+
+ALFA 0
+INIT
+PACC
+polar_neg.txt
+
+ASEQ 0 -6 0.5
+PACC
+
+QUIT

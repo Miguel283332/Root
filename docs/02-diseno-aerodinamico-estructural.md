@@ -19,7 +19,8 @@
 | Empenaje vertical    | ~0,15 m2, trapecio: altura 0,40 m, cuerda 0,46 → 0,29 m, barrido 28° (el informe decía 0,25 × 0,60 m; ver [9.2c](construccion/9.2c-modelo-openvsp.md)) |
 | Hélice               | pusher, en la cola del fuselaje |
 | Incidencia del ala (añadido) | ≈ 4° (ver [Decisiones de diseño](decisiones-de-diseno.md)) |
-| Aleta ventral (añadido) | pequeña, bajo la cola: protege la hélice pusher |
+| Diedro del ala (añadido) | 3° por semiala, 6° en total (ver [Decisiones de diseño §5](decisiones-de-diseno.md#5-diedro-del-ala-decidido-3-por-semiala)); el informe decía 0° |
+| Aleta ventral (añadido, **descartada**) | la de 100 × 100 mm no protege la hélice pusher ([S12](discrepancias-y-pendientes.md)); la protección es la holgura de 103 mm del tren |
 
 Son dimensiones de partida. Valídalas con XFLR5 y OpenVSP (guía en la sección 9.2).
 
@@ -99,7 +100,7 @@ Triciclo fijo: un tren de morro y dos principales bajo el ala. Con la hélice en
 | Masa total                        | ≈ 0,25 kg (0,14 principales + 0,11 morro)                         |
 | Holgura de la hélice              | ≥ 50 mm entre la punta inferior de la hélice y el suelo (**ver nota: usar ≥ 70–100 mm**) |
 
-> ⚠ **Nota del repositorio:** con 50 mm de holgura la hélice pusher toca el suelo con solo 3,7° de cabeceo (brazo 0,78 m desde las ruedas principales); 5° exigen 68 mm y 15° (el valor por defecto de ArduPilot) 209 mm. Usa **≥ 70–100 mm**, limita el cabeceo de despegue a 5° y añade una aleta ventral ([S9](discrepancias-y-pendientes.md), [Decisiones de diseño](decisiones-de-diseno.md)).
+> ⚠ **Nota del repositorio:** con 50 mm de holgura la hélice pusher toca el suelo con solo 3,7° de cabeceo (brazo 0,78 m desde las ruedas principales); 5° exigen 68 mm y 15° (el valor por defecto de ArduPilot) 209 mm. Usa **≥ 70–100 mm** y limita el cabeceo de despegue a 5° ([S9](discrepancias-y-pendientes.md), [Decisiones de diseño](decisiones-de-diseno.md)). **Decidido ([S12](discrepancias-y-pendientes.md)):** con patas de 180 mm la holgura real es de +3 mm, así que las **patas principales pasan a 280 mm y la de morro a ≈ 254 mm** (holgura 103 mm) y no se monta aleta ventral.
 
 Materiales: patas de aluminio de 4 mm (perfil en L), soportes de PETG impresos, ruedas de 80–90 mm con eje de 5 mm y tuerca M5. El kit triciclo de 55 mm sirve para probar la rodadura, pero para 7 kg las ruedas de 80–90 mm se comportan mejor en hierba.
 

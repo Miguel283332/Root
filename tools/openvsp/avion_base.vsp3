@@ -33,9 +33,9 @@
         <CORZ Value="0.000000000000000000e+00" ID="NNZHWUSVVJO"/>
         <PanX Value="-7.766144871711730957e-01" ID="IEGVWOPHRXH"/>
         <PanY Value="3.089855313301086426e-01" ID="PWQXVZLGGHV"/>
-        <RotationX Value="6.738924182323040668e+01" ID="FRYLFBGUSYD"/>
-        <RotationY Value="2.237315035285406495e+01" ID="QFQIONWRUKZ"/>
-        <RotationZ Value="2.650258880994268651e+01" ID="LRKBNKKQDBA"/>
+        <RotationX Value="1.979916624337807818e+01" ID="FRYLFBGUSYD"/>
+        <RotationY Value="3.527662591207896980e+01" ID="QFQIONWRUKZ"/>
+        <RotationZ Value="1.003054329053284306e+02" ID="LRKBNKKQDBA"/>
         <ViewportX Value="1.098000000000000000e+03" ID="WKISDTQPBFO"/>
         <ViewportY Value="8.730000000000000000e+02" ID="IGXIUUMOUPR"/>
         <Zoom Value="2.543917857110500336e-03" ID="REWQERPWARU"/>
@@ -61,14 +61,14 @@
       <BBox>
         <ScaleIndependentX_Len Value="1.399999999999999911e+00" ID="YGUWBQQRQHT"/>
         <ScaleIndependentX_Min Value="-4.500000000000000111e-01" ID="XFASGQJPQQR"/>
-        <ScaleIndependentY_Len Value="3.000000000000000000e+00" ID="IFLMXAAINUW"/>
-        <ScaleIndependentY_Min Value="-1.500000000000000000e+00" ID="XJWZKYIYVZJ"/>
+        <ScaleIndependentY_Len Value="2.997550224676435171e+00" ID="IFLMXAAINUW"/>
+        <ScaleIndependentY_Min Value="-1.498775112338217586e+00" ID="XJWZKYIYVZJ"/>
         <ScaleIndependentZ_Len Value="4.600000000000000200e-01" ID="JSVBNSXPWHL"/>
         <ScaleIndependentZ_Min Value="-5.999999999999999778e-02" ID="AZSOUVQQKAY"/>
         <X_Len Value="1.399999999999999911e+00" ID="AVKFDCIADDK"/>
         <X_Min Value="-4.500000000000000111e-01" ID="XFLAWZWUNJM"/>
-        <Y_Len Value="3.000000000000000000e+00" ID="HRWJJTUPKTC"/>
-        <Y_Min Value="-1.500000000000000000e+00" ID="MCYEXNBGYZY"/>
+        <Y_Len Value="2.997550224676435171e+00" ID="HRWJJTUPKTC"/>
+        <Y_Min Value="-1.498775112338217586e+00" ID="MCYEXNBGYZY"/>
         <Z_Len Value="4.600000000000000200e-01" ID="QQNAAGZVHWK"/>
         <Z_Min Value="-5.999999999999999778e-02" ID="NBLRJAIUYVQ"/>
       </BBox>
@@ -419,12 +419,12 @@
           <V_Attach_Location Value="0.000000000000000000e+00" ID="UQZPFBWITOW"/>
         </Attach>
         <BBox>
-          <X_Len Value="2.993328956113254224e-01" ID="RPINUKAFQUL"/>
-          <X_Min Value="1.315572140343667284e-04" ID="YVNKSSCCBNC"/>
-          <Y_Len Value="3.000000000000000000e+00" ID="XRGLLLYFGGO"/>
-          <Y_Min Value="-1.500000000000000000e+00" ID="XZHDDCSUGWD"/>
-          <Z_Len Value="4.237115657249018036e-02" ID="ZNACXHRALSC"/>
-          <Z_Min Value="-1.587455863995797592e-02" ID="WJLKAUOPQNH"/>
+          <X_Len Value="2.993329508840762987e-01" ID="RPINUKAFQUL"/>
+          <X_Min Value="1.315191525840264403e-04" ID="YVNKSSCCBNC"/>
+          <Y_Len Value="2.997550224676435171e+00" ID="XRGLLLYFGGO"/>
+          <Y_Min Value="-1.498775112338217586e+00" ID="XZHDDCSUGWD"/>
+          <Z_Len Value="1.208390244033820116e-01" ID="ZNACXHRALSC"/>
+          <Z_Min Value="-1.587480477302262438e-02" ID="WJLKAUOPQNH"/>
         </BBox>
         <Blending>
           <ShowBlendingFlag Value="0.000000000000000000e+00" ID="PRHAUDOMGFK"/>
@@ -500,19 +500,19 @@
         </WakeSettings>
         <WingGeom>
           <CorrectAirfoilthicknessFlag Value="1.000000000000000000e+00" ID="RBSWOEUDDVZ"/>
-          <CurvedArea Value="9.000000000000001332e-01" ID="GNRLCDDGAFS"/>
+          <CurvedArea Value="8.999989997038159162e-01" ID="GNRLCDDGAFS"/>
           <LECluster Value="2.500000000000000000e-01" ID="QKQTDTGOWEQ"/>
-          <MAC Value="2.999999999999999889e-01" ID="WSCKVDWTRPM"/>
+          <MAC Value="2.999996665680128016e-01" ID="WSCKVDWTRPM"/>
           <MaxGrowth Value="1.437005756083839181e+00" ID="JXDSCLJUSPX"/>
           <RelativeDihedralFlag Value="0.000000000000000000e+00" ID="MMVCRCTIHKB"/>
           <RelativeTwistFlag Value="0.000000000000000000e+00" ID="YYNNZMFCAXY"/>
           <RotateAirfoilMatchDideralFlag Value="1.000000000000000000e+00" ID="JNIBESTBHJW"/>
           <SmallPanelW Value="3.011780503304540765e-03" ID="JJRXAMBFWSC"/>
           <TECluster Value="2.500000000000000000e-01" ID="YZOBTQMGKFL"/>
-          <TotalAR Value="9.999999999999998224e+00" ID="OBKCENWOAIJ"/>
+          <TotalAR Value="9.972609476841364895e+00" ID="OBKCENWOAIJ"/>
           <TotalArea Value="9.000000000000001332e-01" ID="ZAUMHIKUZQF"/>
           <TotalChord Value="3.000000000000000444e-01" ID="SHYDIXNAYDT"/>
-          <TotalProjectedSpan Value="3.000000000000000000e+00" ID="DOPNTSKNDCN"/>
+          <TotalProjectedSpan Value="2.995888604263721611e+00" ID="DOPNTSKNDCN"/>
           <TotalSpan Value="3.000000000000000000e+00" ID="VQGVACQYCOO"/>
           <TwistAllInXZPlaneFlag Value="0.000000000000000000e+00" ID="MUVTJBUIIWS"/>
         </WingGeom>
@@ -582,23 +582,23 @@
                 <Avg_Chord Value="6.500000000000000222e-01" ID="XQHUBRNGMDV"/>
                 <Dihedral Value="0.000000000000000000e+00" ID="TWKQVXYNDBE"/>
                 <InCluster Value="1.000000000000000000e+00" ID="GTWMGWNDYXI"/>
-                <InLEDihedral Value="-7.016709298534876753e-15" ID="NNAWUONOCGB"/>
+                <InLEDihedral Value="2.992978708256499143e+00" ID="NNAWUONOCGB"/>
                 <InLEMode Value="0.000000000000000000e+00" ID="QPOWMSDLQHI"/>
                 <InLEStrength Value="1.000000000000000000e+00" ID="EXFZDZIAYXN"/>
-                <InLESweep Value="-0.000000000000000000e+00" ID="GDRBLMCOMAT"/>
-                <InTEDihedral Value="7.016709298534876753e-15" ID="GLFGWKQGYIW"/>
+                <InLESweep Value="-2.091933599878643690e-01" ID="GDRBLMCOMAT"/>
+                <InTEDihedral Value="2.991886279128430193e+00" ID="GLFGWKQGYIW"/>
                 <InTEMode Value="0.000000000000000000e+00" ID="EORLETGXJWK"/>
                 <InTEStrength Value="1.000000000000000000e+00" ID="JEREDXRCZLD"/>
-                <InTESweep Value="0.000000000000000000e+00" ID="LMQOXOVLNYL"/>
+                <InTESweep Value="-2.091170750807975764e-01" ID="LMQOXOVLNYL"/>
                 <OutCluster Value="1.000000000000000000e+00" ID="BUZRERKXUJD"/>
-                <OutLEDihedral Value="-7.016709298534876753e-15" ID="JBGRXOYVCBV"/>
+                <OutLEDihedral Value="2.992978708256499143e+00" ID="JBGRXOYVCBV"/>
                 <OutLEMode Value="0.000000000000000000e+00" ID="GKDGYZFEQEW"/>
                 <OutLEStrength Value="1.000000000000000000e+00" ID="EPEKTBKGVUP"/>
-                <OutLESweep Value="-0.000000000000000000e+00" ID="MQXAZPRDKHA"/>
-                <OutTEDihedral Value="7.016709298534876753e-15" ID="OKZCRMJKRJP"/>
+                <OutLESweep Value="-2.091933599878643690e-01" ID="MQXAZPRDKHA"/>
+                <OutTEDihedral Value="2.991886279128430193e+00" ID="OKZCRMJKRJP"/>
                 <OutTEMode Value="0.000000000000000000e+00" ID="AZHJRRDJNZH"/>
                 <OutTEStrength Value="1.000000000000000000e+00" ID="GEDQHARSSQQ"/>
-                <OutTESweep Value="0.000000000000000000e+00" ID="WKMOPQXXDPU"/>
+                <OutTESweep Value="-2.091170750807975764e-01" ID="WKMOPQXXDPU"/>
                 <ProjectedSpan Value="0.000000000000000000e+00" ID="JBTTCPDUAND"/>
                 <Root_Chord Value="1.000000000000000000e+00" ID="SZKNIZOFNSC"/>
                 <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="HTYFJRHZSSI"/>
@@ -753,26 +753,26 @@
                 <Area Value="4.500000000000000666e-01" ID="GUCEXLYEKGF"/>
                 <Aspect Value="4.999999999999999112e+00" ID="TLGPRRLUDGF"/>
                 <Avg_Chord Value="3.000000000000000444e-01" ID="QTKFYDVTOHX"/>
-                <Dihedral Value="0.000000000000000000e+00" ID="ULTXENCMQQO"/>
+                <Dihedral Value="3.000000000000000000e+00" ID="ULTXENCMQQO"/>
                 <InCluster Value="1.000000000000000000e+00" ID="MHQRXMRUYZH"/>
-                <InLEDihedral Value="-7.016709298534876753e-15" ID="SOUVTUXKSQT"/>
+                <InLEDihedral Value="2.732531985423011377e-04" ID="SOUVTUXKSQT"/>
                 <InLEMode Value="0.000000000000000000e+00" ID="MHMXBVEGFOP"/>
                 <InLEStrength Value="1.000000000000000000e+00" ID="JUNSQSCFQOA"/>
-                <InLESweep Value="-0.000000000000000000e+00" ID="GCDYICAGPTG"/>
-                <InTEDihedral Value="7.016709298534876753e-15" ID="RABGVITJLRJ"/>
+                <InLESweep Value="-1.910772502355939650e-05" ID="GCDYICAGPTG"/>
+                <InTEDihedral Value="-8.191613721339289231e-04" ID="RABGVITJLRJ"/>
                 <InTEMode Value="0.000000000000000000e+00" ID="HYFDYWUJOOX"/>
                 <InTEStrength Value="1.000000000000000000e+00" ID="DESCXLQCCGS"/>
-                <InTESweep Value="0.000000000000000000e+00" ID="KSBNQNTLSII"/>
+                <InTESweep Value="5.728134320293065684e-05" ID="KSBNQNTLSII"/>
                 <OutCluster Value="1.000000000000000000e+00" ID="GWGLXBEMRZX"/>
-                <OutLEDihedral Value="-7.016709298534876753e-15" ID="MAFXFTAICCA"/>
+                <OutLEDihedral Value="2.732531985423011377e-04" ID="MAFXFTAICCA"/>
                 <OutLEMode Value="0.000000000000000000e+00" ID="TIPVAXGVUDV"/>
                 <OutLEStrength Value="1.000000000000000000e+00" ID="ERUYQRBJXSI"/>
-                <OutLESweep Value="-0.000000000000000000e+00" ID="CTAAJZTYHVI"/>
-                <OutTEDihedral Value="7.016709298534876753e-15" ID="YFVDESCGFYY"/>
+                <OutLESweep Value="-1.910772502355939650e-05" ID="CTAAJZTYHVI"/>
+                <OutTEDihedral Value="-8.191613721339289231e-04" ID="YFVDESCGFYY"/>
                 <OutTEMode Value="0.000000000000000000e+00" ID="PNCUKEQTIVT"/>
                 <OutTEStrength Value="1.000000000000000000e+00" ID="EOPBLGKKVVL"/>
-                <OutTESweep Value="0.000000000000000000e+00" ID="KVUTSPLIVBN"/>
-                <ProjectedSpan Value="1.500000000000000000e+00" ID="LDADJXUIFYY"/>
+                <OutTESweep Value="5.728134320293065684e-05" ID="KVUTSPLIVBN"/>
+                <ProjectedSpan Value="1.497944302131860805e+00" ID="LDADJXUIFYY"/>
                 <Root_Chord Value="3.000000000000000444e-01" ID="QEFSMAPWPFL"/>
                 <RotateMatchDideralFlag Value="0.000000000000000000e+00" ID="XJAEXEXUHIK"/>
                 <Sec_Sweep Value="0.000000000000000000e+00" ID="UYWLROCFSMI"/>

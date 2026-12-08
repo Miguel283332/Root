@@ -47,7 +47,9 @@ LAND_FLARE_SEC,2
 LAND_ABORT_THR,1
 # m/s (43 km/h) de aproximación
 TECS_LAND_ARSPD,12
-# LAND_PITCH_DEG,         # cabeceo objetivo al tocar: AJUSTAR tras aterrizajes manuales limpios
+# LAND_PITCH_DEG,         # cabeceo objetivo al tocar: AJUSTAR tras aterrizajes manuales limpios.
+#                         # No pasar de 4-5 grados: con patas de 280 mm (holgura 103 mm) la hélice pusher
+#                         # toca el suelo a unos 7,5 grados (python3 tools/perf_calc.py diseno)
 #                         # (en versiones antiguas se llamaba LAND_PITCH_CD, en centigrados)
 # RTL = volver y volar en círculo; el piloto aterriza a mano.
 RTL_AUTOLAND,0

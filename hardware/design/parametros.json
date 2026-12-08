@@ -14,8 +14,30 @@
     "clmax_con_flaps": 1.5,
     "cd0": 0.03,
     "e_oswald": 0.8,
-    "alpha0_deg": -4.5,
-    "_nota_alpha0": "ángulo de sustentación nula del Clark Y (aprox.; confirmar en XFLR5)"
+    "alpha0_deg": -3.65,
+    "_nota_alpha0": "ángulo de sustentación nula del Clark Y: -3,65° con XFoil 6.99 real (Re 2,6e5, Ncrit 9; NeuralFoil: -3,72°). El informe usaba -4,5°. Datos en docs/construccion/datos/.",
+    "clmax_3d_estimado": 1.33,
+    "_nota_clmax_3d": "CLmax del ala con línea sustentadora no lineal y el polar de XFoil (CLmax 2D 1,40): 1,33; NeuralFoil daba 1,32. 'clmax' de más arriba (1,2) se mantiene como valor de diseño conservador.",
+    "incidencia_deg": 4.0,
+    "barrido_deg": 0.0,
+    "torsion_deg": 0.0,
+    "diedro_semiala_deg": 3.0,
+    "_nota_diedro": "Decisión de diseño (docs/decisiones-de-diseno.md §5): 3° por semiala. Coste en autonomía ≈ 0,1 min; Cl_beta ≈ -0,063 por rad.",
+    "cm_ac": -0.083,
+    "_nota_cm_ac": "momento de cabeceo del Clark Y al cuarto de cuerda a CL ≈ 0,7-0,8, Re 2,6e5 (NeuralFoil, tools/polar_2d.py): -0,084 a α = 3°. Confirmar en XFLR5.",
+    "cl_alfa_vlm_por_grado": 0.0846,
+    "_nota_cl_alfa": "pendiente CL-alfa del ala plana de tools/vlm_ala.py (VLM, AR 10); menor que la teórica (0,090) a propósito: es la cifra conservadora para la estabilidad de alabeo"
+  },
+  "fuselaje": {
+    "longitud_m": 1.4,
+    "x_morro_m": -0.45,
+    "x_final_m": 0.95,
+    "seccion_max_ancho_m": 0.15,
+    "seccion_max_alto_m": 0.12,
+    "seccion_final_m": 0.04,
+    "botalon_diametro_m": 0.016,
+    "botalon_longitud_m": 0.5,
+    "_nota": "Modelo OpenVSP (docs/construccion/9.2c-modelo-openvsp.md). Cuerpo fusiforme con cono de cola; la carena del cono NO está en la tabla de masas (S11)."
   },
   "propulsion": {
     "motor": "BR4114 KV 400",
@@ -130,12 +152,59 @@
     "x_principales_m": 0.12,
     "x_morro_m": -0.45,
     "x_helice_m": 0.9,
-    "cabeceo_despegue_max_deg": 15
+    "cabeceo_despegue_max_deg": 15,
+    "pata_principal_m": 0.28,
+    "pata_principal_guia_m": 0.18,
+    "pata_morro_guia_m": 0.2,
+    "radio_rueda_morro_m": 0.03,
+    "morro_bajo_fuselaje_m": 0.0475,
+    "radio_rueda_principal_m": 0.0425,
+    "ala_sobre_eje_botalon_m": 0.0,
+    "elevacion_motor_m": 0.0,
+    "x_plano_helice_m": 0.97,
+    "x_aleta_ventral_m": 0.8,
+    "_nota_decision": "DECIDIDO (docs/decisiones-de-diseno.md §3, opción A): pata_principal_m = 0,28 m (la guía: pata_principal_guia_m = 0,18 m, que deja +3 mm de holgura de hélice). Pata de morro resultante ≈ 0,25 m (la guía: 0,20 m). Sin aleta ventral.",
+    "_nota_geometria_suelo": "pata_principal_m: caída vertical de la pata hasta el eje de la rueda (si el doblez en L resta, la holgura baja). morro_bajo_fuselaje_m: lo que baja el fuselaje bajo el eje del botalón donde ancla la pata de morro (sección de 110 × 95 mm a x = -0,35 m). radio_rueda: ruedas de Ø85 mm (80-90 mm). ala_sobre_eje_botalon_m: altura del ala respecto al eje del botalón, + hacia arriba (0 en el modelo OpenVSP; la guía no lo fija). elevacion_motor_m: 0 = motor sobre el eje del botalón. x_plano_helice_m y x_aleta_ventral_m: ESTIMADOS, medir con el motor montado."
+  },
+  "mandos": {
+    "_nota": "Dimensiones de las superficies de mando (docs/construccion/9.2d-estabilidad-y-mandos.md). Hay 5 servos: 2 alerones, elevador, timón y tambor.",
+    "aleron": {
+      "cuerda_rel": 0.25,
+      "y_interior_m": 0.75,
+      "y_exterior_m": 1.42,
+      "recorrido_arriba_deg": 20,
+      "recorrido_abajo_deg": 12
+    },
+    "elevador": {
+      "cuerda_rel": 0.31,
+      "cuerda_m": 0.1,
+      "envergadura_m": 0.51,
+      "hueco_central_m": 0.07,
+      "recorrido_deg": 20
+    },
+    "timon": {
+      "area_rel_vertical": 0.35,
+      "cuerda_rel_bisagra": 0.65,
+      "recorrido_deg": 25
+    },
+    "incidencia_cola_deg": 0.0
   },
   "cola": {
-    "horizontal_m2": 0.19,
+    "horizontal_m2": 0.192,
     "vertical_m2": 0.15,
     "x_m": 0.7,
-    "_nota": "x medida desde el borde de ataque del ala (tabla 2.2); brazo = x - CG"
+    "_nota": "x_m: centroide de la cola medido desde el borde de ataque del ala (tabla 2.2), solo para la tabla de masas. Los brazos de los coeficientes de volumen se calculan con la geometría de 'horizontal' y 'vertical' (centro aerodinámico al CG): modelo OpenVSP, docs/construccion/9.2c-modelo-openvsp.md",
+    "horizontal": {
+      "envergadura_m": 0.6,
+      "cuerda_m": 0.32,
+      "x_borde_ataque_m": 0.55
+    },
+    "vertical": {
+      "altura_m": 0.4,
+      "cuerda_raiz_m": 0.46,
+      "cuerda_punta_m": 0.29,
+      "x_raiz_borde_ataque_m": 0.42,
+      "barrido_borde_ataque_deg": 28
+    }
   }
 }

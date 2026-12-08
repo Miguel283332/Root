@@ -17,7 +17,7 @@ Los STL generados son temporales: bórralos después de medir.
 
 ## Qué contiene el modelo (resumen)
 
-- Ala 3000 × 300 mm, Clark Y, barrido 0°, diedro 0° (decisión S10 abierta), incidencia 4° constante (*Incidence* = 4 en *Plan* y *Twist* = 4 en la sección de la punta).
+- Ala 3000 × 300 mm, Clark Y, barrido 0°, diedro 3° por semiala (medido 3,1°), incidencia 4° constante (*Incidence* = 4 en *Plan* y *Twist* = 4 en la sección de la punta).
 - Empenaje horizontal 600 × 320 mm, borde de ataque en x = 0,55 m.
 - Empenaje vertical trapezoidal: altura 0,40 m, cuerda 0,46 → 0,29 m, barrido 28°, raíz en x = 0,42 m.
 - Fuselaje fusiforme de 1,40 m, de x = −0,45 a +0,95 m, 7 secciones elípticas (máximo 150 × 120 mm, final 40 × 40 mm).

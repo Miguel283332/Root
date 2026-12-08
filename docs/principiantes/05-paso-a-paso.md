@@ -73,13 +73,13 @@ plantilla en las dos puntas y el ala pesa ≤ 0,8 kg. **Errores típicos:** perf
    y epoxi.
 4. **Cola:** pega el estabilizador horizontal (600 × 320 mm, foam de 5 mm) sobre el botalón, **horizontal**;
    el vertical (250 × 600 mm) encima, **perpendicular**. Corta los timones y únelos con **cinta de bisagra**
-   (que gire libre y sin holgura). Añade una **pequeña aleta ventral** que proteja la hélice
-   ([Decisiones de diseño](../decisiones-de-diseno.md)).
+   (que gire libre y sin holgura). **No se monta aleta ventral:** la de 100 × 100 mm no llegaba a
+   proteger la hélice; la protección son unas patas más largas ([Decisiones de diseño](../decisiones-de-diseno.md)).
 5. **Motor:** soporte impreso en PETG atornillado al extremo del botalón; el BR4114 con sus cuatro tornillos.
 6. **Sentido de giro** (**sin hélice**): conecta motor y ESC; si empuja el avión hacia atrás, **intercambia
    dos cables** del motor.
-7. **Tren** ([9.4b](../construccion/9.4b-tren-de-aterrizaje.md)): patas de 180 mm (principales) y 200 mm
-   (morro) dobladas en L, soportes impresos, placa de contrachapado de 3 mm bajo el larguero, ruedas con
+7. **Tren** ([9.4b](../construccion/9.4b-tren-de-aterrizaje.md)): patas de **280 mm** (principales) y **≈ 254 mm**
+   (morro; la guía original decía 180 y 200 mm y dejaba la hélice casi en el suelo) dobladas en L, soportes impresos, placa de contrachapado de 3 mm bajo el larguero, ruedas con
    arandelas de nailon. **Comprueba la holgura de la hélice con el avión inclinado ~5°.**
 
 **Está bien cuando:** el botalón no tiene holgura al mover la cola; el motor está alineado con el eje
