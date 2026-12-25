@@ -3,6 +3,7 @@ import math
 import unittest
 
 import _ruta  # noqa: F401
+import fuselaje as fu
 import perf_calc as pc
 
 D = pc.cargar()
@@ -62,6 +63,30 @@ class PruebasRediseno(unittest.TestCase):
         self.assertLessEqual(t["ancho_interior_m"] + 0.02, f["seccion_max_ancho_m"])
         self.assertLessEqual(t["diametro_disco_m"], t["ancho_interior_m"])
         self.assertLessEqual(t["altura_m"] + 0.05 + 0.005, f["z_techo_m"] - f["z_panza_m"])
+
+    def test_fuselaje_todo_cabe(self):
+        for pieza, mm in fu.huecos(D).items():
+            self.assertGreaterEqual(mm, 1.0, pieza)
+
+    def test_fuselaje_sin_codos_ni_cierres_bruscos(self):
+        f = D["fuselaje"]
+        for lado, g in fu.pendientes_deg(f).items():
+            self.assertLess(g, 12, lado)
+        xs = [-0.35 + 0.005 * i for i in range(261)]                # tras la punta redonda, hasta el final
+        for k in range(3):
+            y = [fu.seccion(f, x)[k] for x in xs]
+            giro = [abs(math.atan((c - b) / 0.005) - math.atan((b - a) / 0.005)) for a, b, c in zip(y, y[1:], y[2:])]
+            self.assertLess(math.degrees(max(giro)), 2)
+
+    def test_fuselaje_medidas_y_resistencia(self):
+        f = D["fuselaje"]
+        te, pa, an, _ = fu.seccion(f, 0.08)
+        self.assertAlmostEqual(te - pa, f["seccion_max_alto_m"])
+        self.assertAlmostEqual(an, f["seccion_max_ancho_m"])
+        te, pa, an, r = fu.seccion(f, f["x_final_m"])
+        self.assertAlmostEqual(te - pa, f["seccion_final_m"])
+        self.assertAlmostEqual(r, f["seccion_final_m"] / 2)
+        self.assertAlmostEqual(fu.resistencia(D)["cd0"], D["resistencia_parasita"]["fuselaje"], delta=0.0001)
 
     def test_sumas(self):
         r = D["resistencia_parasita"]

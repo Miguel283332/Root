@@ -12,7 +12,7 @@
     "perfil": "Clark Y 12 %",
     "clmax": 1.2,
     "clmax_con_flaps": 1.5,
-    "cd0": 0.032,
+    "cd0": 0.0272,
     "e_oswald": 0.8,
     "alpha0_deg": -3.65,
     "_nota_alpha0": "ángulo de sustentación nula del Clark Y: -3,65° con XFoil 6.99 real (Re 2,6e5, Ncrit 9; NeuralFoil: -3,72°). El informe usaba -4,5°. Datos en docs/construccion/datos/.",
@@ -34,7 +34,7 @@
     "longitud_m": 1.4,
     "x_morro_m": -0.45,
     "x_final_m": 0.95,
-    "seccion_max_ancho_m": 0.15,
+    "seccion_max_ancho_m": 0.16,
     "seccion_max_alto_m": 0.19,
     "z_techo_m": 0.06,
     "z_panza_m": -0.13,
@@ -46,7 +46,49 @@
       0.95
     ],
     "longitud_caja_m": 0.9,
-    "_nota": "z = 0 es el eje del botalón y de la hélice. Ala apoyada en el techo. La panza baja a -130 mm entre x = -0,12 y +0,28 m para meter la tolva dentro. El botalón entra 120 mm en la caja. El modelo OpenVSP aún tiene el fuselaje anterior."
+    "_nota": "z = 0 es el eje del botalón y de la hélice. Forma continua definida en tools/fuselaje.py: morro elíptico, panza con el máximo solo bajo el disco y cola que cierra sin codos. El ala se encastra 12 mm en el techo. equipos_m: x, z del centro y largo, ancho, alto (SUPUESTOS). El modelo OpenVSP aún tiene un fuselaje anterior.",
+    "forma": {
+      "x_fin_morro_m": -0.06,
+      "z_punta_m": -0.035,
+      "x_cola_techo_m": 0.25,
+      "x_cola_panza_m": 0.15,
+      "x_cola_ancho_m": 0.24,
+      "radio_esquina_m": 0.03,
+      "pared_m": 0.01,
+      "factor_imperfecciones": 1.2,
+      "cuadernas_x_m": [
+        -0.43,
+        -0.4,
+        -0.35,
+        -0.25,
+        -0.12,
+        0.0,
+        0.15,
+        0.3,
+        0.33,
+        0.45,
+        0.6,
+        0.75,
+        0.9,
+        0.95
+      ]
+    },
+    "equipos_m": {
+      "batería": [
+        -0.186,
+        -0.045,
+        0.14,
+        0.07,
+        0.045
+      ],
+      "electrónica": [
+        -0.28,
+        -0.005,
+        0.14,
+        0.07,
+        0.03
+      ]
+    }
   },
   "propulsion": {
     "motor": "BR4114 KV 400",
@@ -92,9 +134,9 @@
       52
     ],
     "altura_suelta_m": 30,
-    "mtow_diseno_kg": 7.2,
+    "mtow_diseno_kg": 7.3,
     "mtow_max_kg": 7.5,
-    "masa_calculo_prestaciones_kg": 7.2,
+    "masa_calculo_prestaciones_kg": 7.24,
     "diametro_bola_mm": 26
   },
   "masas_kg": {
@@ -122,8 +164,8 @@
       },
       {
         "nombre": "Fuselaje con botalón y cono de cola",
-        "masa": 0.4,
-        "x_m": 0.15
+        "masa": 0.43,
+        "x_m": 0.13
       },
       {
         "nombre": "Empenaje con varillas de fibra de vidrio",
@@ -161,13 +203,13 @@
         "x_m": 0.08
       },
       {
-        "nombre": "Tren principal (alambre de acero de 5 mm)",
-        "masa": 0.21,
+        "nombre": "Tren principal (alambre de acero de 5 mm, carenado)",
+        "masa": 0.22,
         "x_m": 0.15
       },
       {
         "nombre": "Tren de morro",
-        "masa": 0.075,
+        "masa": 0.08,
         "x_m": -0.4
       }
     ],
@@ -291,12 +333,12 @@
     }
   },
   "resistencia_parasita": {
-    "_nota": "CD0 referido a 0,90 m². ESTIMACIÓN sin medir.",
+    "_nota": "CD0 referido a 0,90 m². ESTIMACIÓN sin medir. fuselaje: tools/fuselaje.py. tren: alambre carenado con perfil de foam o balsa de 20 x 6 mm; sin carenar serían 0,0055. interferencias: con el ala encastrada y acuerdos lijados; antes 0,003.",
     "ala_perfil": 0.0125,
-    "fuselaje": 0.006,
+    "fuselaje": 0.0048,
     "cola": 0.005,
-    "tren": 0.0055,
-    "interferencias_y_huecos": 0.003
+    "tren": 0.0027,
+    "interferencias_y_huecos": 0.0022
   },
   "tolva": {
     "x_ini_m": -0.1,
@@ -304,11 +346,12 @@
     "ancho_interior_m": 0.13,
     "altura_m": 0.125,
     "angulo_suelo_deg": 30,
-    "diametro_disco_m": 0.13,
+    "diametro_disco_m": 0.124,
     "celdas": 6,
     "diametro_celda_mm": 32,
     "espesor_disco_mm": 28,
     "empaquetado": 0.58,
-    "_nota": "Dentro del fuselaje. El disco va tumbado (eje vertical) bajo la tolva. Empaquetado y ángulo SUPUESTOS: probar en seco."
+    "_nota": "Dentro del fuselaje. El disco va tumbado (eje vertical) bajo la tolva. Empaquetado y ángulo SUPUESTOS: probar en seco.",
+    "z_boca_m": 0.042
   }
 }

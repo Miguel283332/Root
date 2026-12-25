@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dibuja el plano acotado del diseño vigente (docs/img/plano-rediseno.svg) desde hardware/design/parametros.json.
+"""Dibuja los planos del diseño vigente (docs/img/plano-rediseno.svg y docs/img/fuselaje.svg) desde hardware/design/parametros.json.
 
     python3 tools/plano.py
 """
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 
+import fuselaje as fu
 import perf_calc as pc
 
 SALIDA = pc.ROOT / "docs/img/plano-rediseno.svg"
@@ -61,20 +62,87 @@ def perfil():
     return pts
 
 
+def estaciones(f, n=160):
+    # más puntos en el morro, donde la curva es cerrada
+    a, b, m = f["x_morro_m"], f["x_final_m"], f["forma"]["x_fin_morro_m"]
+    return [a + (m - a) * (i / 60) ** 2 for i in range(60)] + [m + (b - m) * i / n for i in range(n + 1)]
+
+
+def contorno(f):
+    s = [(x, *fu.seccion(f, x)[:2]) for x in estaciones(f)]
+    return [(x, t) for x, t, _ in s] + [(x, p) for x, _, p in reversed(s)]
+
+
+def equipos(v, f, planta=False):
+    for (n, (x, z, la, an, al)), c in zip(f["equipos_m"].items(), (BAT, "#c9b7e0")):
+        if planta and n == "electrónica":
+            continue
+        z, al = (0, an) if planta else (z, al)
+        v.caja(x - la / 2, z - al / 2, x + la / 2, z + al / 2, fill=c, w=1)
+        v.texto(x, z, n, tam=11, dy=4)
+
+
+def fuselaje(d):
+    """Plano propio del fuselaje: antes y ahora de lado, planta y cuadernas."""
+    f, t = d["fuselaje"], d["tolva"]
+    c, r = (t["x_ini_m"] + t["x_fin_m"]) / 2, t["diametro_disco_m"] / 2
+    v = Vista(400, 170, 780)
+    v.texto(-0.45, 0.145, "De lado", "start", 17, peso="600")
+    v.poli(contorno(f), fill="#eef4fb", stroke="#1d4ed8", w=2.4)
+    antes = [(-0.45, 0), (-0.42, 0.028), (-0.35, 0.047), (-0.12, 0.06), (0.28, 0.06), (0.95, 0.02),
+             (0.95, -0.02), (0.28, -0.13), (-0.12, -0.13), (-0.35, -0.06), (-0.42, -0.03)]
+    v.poli(antes, stroke="#dc2626", w=1.4, extra='stroke-dasharray="7 5"')
+    zt = t["z_boca_m"]
+    zs, h = zt - t["altura_m"], (c - r - t["x_ini_m"]) * math.tan(math.radians(t["angulo_suelo_deg"]))
+    v.poli([(t["x_ini_m"], zt), (t["x_fin_m"], zt), (t["x_fin_m"], zs + h), (c + r, zs), (c - r, zs), (t["x_ini_m"], zs + h)], fill=TOLVA, w=1)
+    v.texto(c, -0.01, "tolva", tam=13)
+    v.caja(c - r, zs - 0.004 - t["espesor_disco_mm"] / 1000, c + r, zs - 0.004, fill="#4d8b57", w=1)
+    equipos(v, f)
+    i = math.radians(d["ala"]["incidencia_deg"])
+    v.poli([(0.3 * (x * math.cos(i) + z * math.sin(i)), f["z_techo_m"] + 0.005 + 0.3 * (z * math.cos(i) - x * math.sin(i))) for x, z in perfil()],
+           fill=FOAM, w=1.4)
+    v.texto(0.95, 0.14, "azul: ahora", "end", 13, color="#1d4ed8")
+    v.texto(0.95, 0.14, "rojo: antes", "end", 13, dy=20, color="#dc2626")
+    p = Vista(400, 385, 780)
+    p.texto(-0.45, 0.1, "Desde arriba", "start", 17, peso="600")
+    xs = estaciones(f)
+    p.poli([(x, fu.seccion(f, x)[2] / 2) for x in xs] + [(x, -fu.seccion(f, x)[2] / 2) for x in reversed(xs)], fill="#eef4fb", stroke="#1d4ed8", w=2.4)
+    p.caja(t["x_ini_m"], -t["ancho_interior_m"] / 2, t["x_fin_m"], t["ancho_interior_m"] / 2, fill=TOLVA, w=1)
+    p.circulo(c, 0, r, fill="#4d8b57")
+    p.texto(c, 0, "disco", tam=12, dy=4, color="#fff")
+    equipos(p, f, planta=True)
+    p.linea(*[f["x_botalon_m"][0], 0], *[f["x_botalon_m"][1], 0], stroke=VAINA, w=8)
+    for x in f["forma"]["cuadernas_x_m"]:
+        b = fu.seccion(f, x)[2] / 2
+        p.linea(x, -b, x, b, stroke="#94a3b8", w=0.8, extra='stroke-dasharray="3 3"')
+    out = v.out + p.out
+    px = 105
+    for x in (-0.40, -0.25, 0.08, 0.45, 0.60, 0.75, 0.90):
+        q = Vista(px, 600, 620)
+        te, pa, an, _ = fu.seccion(f, x)
+        zz = [pa + (te - pa) * (1 - math.cos(math.pi * k / 60)) / 2 for k in range(61)]
+        q.poli([(fu.semiancho(f, x, z), z) for z in zz] + [(-fu.semiancho(f, x, z), z) for z in reversed(zz)], fill="#eef4fb", stroke="#1d4ed8", w=2)
+        q.texto(0, -0.13, f"x = {x * 1000:+.0f}".replace("-", "−"), tam=13, dy=28, peso="600")
+        q.texto(0, -0.13, f"{an * 1000:.0f} × {(te - pa) * 1000:.0f}", tam=12, dy=46, color="#475569")
+        out += q.out
+        px += 165
+    tit = Vista(49, 505, 1)
+    tit.texto(0, 0, "Cuadernas (exterior, mm)", "start", 17, peso="600")
+    return out + tit.out
+
+
 def lateral(d):
     v = Vista(400, 250, 660)
     f, t, h, ver, to = d["fuselaje"], d["tren"], d["cola"]["horizontal"], d["cola"]["vertical"], d["tolva"]
     te, pa, fin = f["z_techo_m"], f["z_panza_m"], f["x_final_m"]
     v.texto(-0.45, 0.42, "Vista lateral", "start", 17, peso="600")
-    techo = [(-0.45, 0.0), (-0.42, 0.028), (-0.35, 0.047), (-0.12, te), (0.28, te), (fin, 0.02)]
-    panza = [(fin, -0.02), (0.28, pa), (-0.12, pa), (-0.35, -0.06), (-0.42, -0.03)]
     x0, ta = ver["x_raiz_borde_ataque_m"], math.tan(math.radians(ver["barrido_borde_ataque_deg"]))
     v.poli([(x0, 0.045), (x0 + ver["altura_m"] * ta, ver["altura_m"]), (x0 + ver["altura_m"] * ta + ver["cuerda_punta_m"], ver["altura_m"]),
             (x0 + ver["cuerda_raiz_m"], 0.02)], fill=FOAM)
-    v.poli(techo + panza, fill="#f8fafc", w=1.6)
+    v.poli(contorno(f), fill="#f8fafc", w=1.6)
     v.linea(*[f["x_botalon_m"][0], 0], *[f["x_botalon_m"][1], 0], stroke=VAINA, w=6)
     v.texto(0.52, 0, "botalón 16/14 × 620", tam=11, dy=-7, color=VAINA)
-    zt = te - 0.005
+    zt = to["z_boca_m"]
     za = zt - to["altura_m"]
     c = (to["x_ini_m"] + to["x_fin_m"]) / 2
     r = to["diametro_disco_m"] / 2
@@ -83,18 +151,14 @@ def lateral(d):
     v.texto(c, 0.0, "tolva", tam=13)
     v.caja(c - r, za - 0.036, c + r, za - 0.006, fill="#4d8b57", w=1)
     v.texto(c, za - 0.021, "disco de 6 celdas", tam=10, dy=4, color="#fff")
-    b = d["masas_kg"]["componentes"][0]["x_m"]
-    v.caja(b - 0.07, -0.05, b + 0.07, -0.005, fill=BAT, w=1)
-    v.texto(b, -0.028, "batería", tam=12, dy=4)
-    v.caja(-0.35, 0.0, -0.21, 0.03, fill="#c9b7e0", w=1)
-    v.texto(-0.28, 0.015, "electrónica", tam=11, dy=4)
+    equipos(v, f)
     i = math.radians(d["ala"]["incidencia_deg"])
-    v.poli([(0.3 * (x * math.cos(i) + z * math.sin(i)), te + 0.017 + 0.3 * (z * math.cos(i) - x * math.sin(i))) for x, z in perfil()], fill=FOAM, w=1.6)
+    v.poli([(0.3 * (x * math.cos(i) + z * math.sin(i)), te + 0.005 + 0.3 * (z * math.cos(i) - x * math.sin(i))) for x, z in perfil()], fill=FOAM, w=1.6)
     v.caja(h["x_borde_ataque_m"], -0.004, h["x_borde_ataque_m"] + h["cuerda_m"], 0.004, fill=FOAM)
     s, rp, rm = -t["eje_a_suelo_m"], t["radio_rueda_principal_m"], t["radio_rueda_morro_m"]
     v.linea(t["x_principales_m"], pa, t["x_principales_m"], s + rp, w=3)
     v.circulo(t["x_principales_m"], s + rp, rp, fill="#cbd5e1")
-    v.linea(t["x_morro_m"], -0.04, t["x_morro_m"], s + rm, w=2.5)
+    v.linea(t["x_morro_m"], fu.seccion(f, t["x_morro_m"])[1], t["x_morro_m"], s + rm, w=2.5)
     v.circulo(t["x_morro_m"], s + rm, rm, fill="#cbd5e1")
     rh = d["propulsion"]["helice_diametro_in"] * pc.IN / 2
     v.linea(t["x_plano_helice_m"], -rh, t["x_plano_helice_m"], rh, stroke="#dc2626", w=4)
@@ -165,12 +229,17 @@ def main():
     d = pc.cargar()
     cuerpo = lateral(d) + planta(d) + seccion(d, 100, "Sección en el centro", False) + seccion(d, 660, "Sección en la unión (y = 0,41 m)", True)
     SALIDA.parent.mkdir(exist_ok=True)
-    SALIDA.write_text(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -60 1240 1140" font-family="Helvetica, Arial, sans-serif">'
+    guarda(SALIDA, cuerpo, -60, 1140)
+    guarda(SALIDA.with_name("fuselaje.svg"), fuselaje(d), 20, 730)
+
+
+def guarda(ruta, cuerpo, y0, alto):
+    ruta.write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {y0} 1240 {alto}" font-family="Helvetica, Arial, sans-serif">'
         '<defs><marker id="f" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-        '<path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs><rect y="-60" width="1240" height="1140" fill="#fff"/>\n'
+        f'<path d="M0 0L8 4L0 8z" fill="#64748b"/></marker></defs><rect y="{y0}" width="1240" height="{alto}" fill="#fff"/>\n'
         + "\n".join(cuerpo) + "\n</svg>\n", encoding="utf-8")
-    print(f"escrito {SALIDA}")
+    print(f"escrito {ruta}")
 
 
 if __name__ == "__main__":

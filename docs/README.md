@@ -45,6 +45,8 @@ La numeración es la del informe original (otras secciones se citan entre sí). 
 | Herramienta | Para qué | Documento |
 |---|---|---|
 | `python3 tools/perf_calc.py` | Reproduce las tablas de empuje, crucero, masas y CG desde `hardware/design/parametros.json` | [01](01-viabilidad-y-propulsion.md), [02](02-diseno-aerodinamico-estructural.md) |
+| `python3 tools/fuselaje.py` | Cuadernas del fuselaje, holguras interiores y resistencia estimada | [Rediseño](rediseno-tubos.md) |
+| `python3 tools/plano.py` | Dibuja los planos acotados desde `parametros.json` | [Hoja de diseño](diseno-final.md) |
 | `python3 tools/bom.py` | Totales, comprobaciones y tablas Markdown del presupuesto | [Materiales](materiales.md) |
 | `python3 tools/check_params.py` | Valida los `.parm` contra la versión de ArduPilot descargada | [ArduPilot](ardupilot.md) |
 | `ardupilot/` | Parámetros, script Lua del dosificador, misión de ejemplo, SITL | [ArduPilot](ardupilot.md) |
