@@ -75,7 +75,7 @@ Los más importantes:
 |---|---|---|
 | `AIRSPEED_MIN / CRUISE / MAX` | 12,5 / 13 / 18 m/s | 45 km/h = 1,25 × pérdida; crucero 45–50 km/h; hélice llega a ~74 km/h (informe 1.2) |
 | `TKOFF_ROTATE_SPD` | 12 m/s | "unos 12 m/s para este avión" (4.7) |
-| `TKOFF_ALT`, `TKOFF_LVL_ALT`, `TKOFF_THR_MAX` | 30 m, 10 m, 100 % | 4.7 (valores de partida) |
+| `TKOFF_ALT`, `TKOFF_LVL_ALT`, `TKOFF_THR_MAX` | 30 m, 10 m, 80 % | 4.7 (valores de partida); gas al 80 % por la batería (S15) |
 | `LAND_FLARE_ALT`, `LAND_FLARE_SEC`, `TECS_LAND_ARSPD` | 3 m, 2 s, 12 m/s | enderezado 2–3 m, aproximación 40–45 km/h (4.7) |
 | `BATT_LOW_VOLT` / `BATT_CRT_VOLT` / `BATT_ARM_VOLT` | 20,4 / 19,2 / 23,4 V | 3,4 / 3,2 / 3,9 V por celda × 6, para la batería Li-ion del [rediseño](rediseno-tubos.md) (con LiPo: 21 / 19,8 / 22,8) |
 | `FS_LONG_ACTN`, `BATT_FS_LOW_ACT` | RTL | "pérdida de radio → RTL; batería baja → RTL" (9.10) |

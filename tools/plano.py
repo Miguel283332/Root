@@ -129,7 +129,7 @@ def planta(d):
     v.texto(0.02, xc, "2 tubos 12/10, uno sobre otro", "start", 12, dy=-9)
     v.texto(va["y_inicio_m"], xe, "vaina 16/14 × 180", tam=12, dx=60, dy=28, color=VAINA)
     v.texto(1.0, xe, "1 tubo 12/10 entero", tam=12, dy=-6)
-    v.texto(0.62, xe, "varilla de abedul dentro", tam=12, dy=28, color="#92620f")
+    v.texto(0.62, xe, "varilla de fibra dentro", tam=12, dy=28, color="#92620f")
     v.linea(yj, -0.02, yj, c + 0.02, stroke="#dc2626", w=1.5, extra='stroke-dasharray="6 4"')
     v.cota(0, yj, -0.035, f"panel central, {mm(yj)} (plano)")
     v.cota(yj, b, -0.035, f"panel exterior desmontable, 1000 (diedro {a['diedro_panel_exterior_deg']:g}°)".replace(".", ","))

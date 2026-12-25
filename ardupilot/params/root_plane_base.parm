@@ -19,7 +19,8 @@ AIRSPEED_MAX,18
 TRIM_THROTTLE,30
 # sin reversa
 THR_MIN,0
-THR_MAX,100
+# 80 % mientras no se compruebe en banco que la batería admite más de 45 A (S15)
+THR_MAX,80
 
 # ---- Despegue (informe 4.7: pista recta, rotación ~12 m/s) -------------------
 # altura objetivo del despegue (m)
@@ -27,7 +28,8 @@ TKOFF_ALT,30
 # por debajo de esta altura las alas se mantienen niveladas (m)
 TKOFF_LVL_ALT,10
 # gas máximo en el despegue automático (%)
-TKOFF_THR_MAX,100
+# 80 % mientras no se compruebe en banco que la batería admite más de 45 A (S15)
+TKOFF_THR_MAX,80
 # m/s (43 km/h = 1,19 x V_pérdida); 0 desactivaría la rotación
 TKOFF_ROTATE_SPD,12
 # Cabeceo de subida tras rotar en modo TAKEOFF. En AUTO lo fija el param1 del comando TAKEOFF de la misión.

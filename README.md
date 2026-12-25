@@ -62,8 +62,8 @@ Lo que se ha comprobado de verdad y lo que no:
 |---|---|---|
 | Calculadoras (`perf_calc.py`) | Reproducen las tablas del informe (empuje, potencia, autonomía, pérdida, CG) con ≤ 5 % de error | — |
 | Aerodinámica (`clmax_ala.py`, XFoil) | CLmax 2D 1,40 con XFoil real; CLmax del ala ≈ 1,33, reproducible con los datos del repositorio | Estabilidad del avión completo en XFLR5 |
-| Estructura del ala | Cálculo de flexión del larguero de tres paneles: 287 MPa a 3 g (admisible supuesta: 500) | Ficha de los tubos y prueba de carga |
-| Presupuesto (`bom.py`) | Total 921,46 € = hoja Excel; categorías y fases suman | Precios y enlaces (se importan tal cual; el 50 % son estimaciones) |
+| Estructura del ala | Cálculo de flexión del larguero de tres paneles: 229 MPa a 3 g (admisible supuesta: 400) | Ensayo de cada tubo y prueba de carga |
+| Presupuesto (`bom.py`) | Total 888,32 € = hoja Excel; categorías y fases suman | Precios y enlaces (se importan tal cual; el 53 % son estimaciones) |
 | Parámetros `.parm` | Todos existen en ArduPlane 4.7.2 y respetan su rango | Que sean buenos valores para el avión real |
 | Script Lua `seed_dropper.lua` | 36 pruebas de lógica + 24 con API simulada + **vuelo completo en SITL 4.7.2**: despegue, misión, lote de 10 bolas, 10 carreras del servo, bloqueo en tierra y por velocidad | Hardware real; el simulador vuela otro avión |
 | `companion` | Pruebas unitarias; `estado`, `soltar` y `telemetria` contra SITL | UART de la Raspberry Pi 5 |

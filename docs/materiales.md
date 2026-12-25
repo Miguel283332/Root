@@ -20,42 +20,45 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 
 <!-- BOM:START (generado con tools/bom.py --update-docs) -->
 
-**Total (líneas incluidas): 921,46 €** · presupuesto 700,00 € · diferencia -221,46 € · 462,95 € (50%) son precios **sin verificar** (estimación o sin enlace).
+**Total (líneas incluidas): 888,32 €** · presupuesto 700,00 € · diferencia -188,32 € · 470,91 € (53%) son precios **sin verificar** (estimación o sin enlace).
 
 | Categoría | Subtotal |
 |---|---:|
-| Estructura | 348,76 € |
+| Estructura | 341,18 € |
 | Herramientas | 75,09 € |
 | Cableado | 29,99 € |
-| Propulsión | 134,98 € |
-| Servos | 104,95 € |
+| Propulsión | 137,42 € |
+| Servos | 76,95 € |
 | Alimentación | 25,00 € |
 | Sensores | 162,69 € |
 | Electrónica | 40,00 € |
-| **Total** | **921,46 €** |
+| **Total** | **888,32 €** |
 
 | Fase | Subtotal | Qué cubre |
 |---|---:|---|
-| 1 — vuelo manual | 708,77 € | estructura, herramientas, propulsión, servos, BEC 6 V |
+| 1 — vuelo manual | 675,63 € | estructura, herramientas, propulsión, servos, BEC 6 V |
 | 2 — autónomo | 212,69 € | controladora ArduPilot, GPS, pitot, cámara, BEC 5 V |
 
 #### Estructura
 
 | Nº | Material | Especificación / uso | Cant. | P. unit. | Subtotal | Fase | Precio | Enlace |
 |--:|---|---|--:|--:|--:|:-:|:-:|---|
-| 1 | Foam XPS 40 mm, plancha 1250 x 600 mm (Chovafoam T-IV) | Semialas del ala: 4 planchas (cada una da 2 piezas de 750 x 300 mm) | 4 | 3,29 € | 13,16 € | 1 | verificado | [enlace](http://www.leroymerlin.es/leroyMerlinWebsite/productos/construccion/aislantes/ficha.html?idCat=85153&sku=10403666) |
-| 2 | Plancha foam 100 x 70 cm, 9,7 mm (fuselaje) | Laterales, base y tapa del fuselaje (caja de 900 mm) | 6 | 8,00 € | 48,00 € | 1 | estimado | [enlace](https://www.amazon.es/Plancha-interior-cart%C3%B3n-diferentes-grosores/dp/B08N1KHLRS) |
-| 3 | Plancha foam 100 x 70 cm, 5 mm (empenaje) | Empenaje horizontal 600 x 320 mm y vertical 250 x 600 mm | 1 | 8,00 € | 8,00 € | 1 | estimado | [enlace](https://www.amazon.es/Plancha-interior-cart%C3%B3n-diferentes-grosores/dp/B08N1KHLRS) |
-| 4 | Tubo de carbono mate 12 x 10 x 1000 mm | Larguero: 4 tubos (2 por semiala, cada uno cruza la junta) | 4 | 27,99 € | 111,96 € | 1 | verificado | [enlace](https://www.amazon.es/Tubo-Fibra-Carbono-Matte-1000mm/dp/B08C7ZD63T) |
-| 5 | Tubo de carbono mate 16 x 14 x 1000 mm | Botalón de la cola (500 mm) | 1 | 31,95 € | 31,95 € | 1 | estimado | [enlace](https://www.amazon.es/Tubo-Fibra-Carbono-Matte-1000mm/dp/B08C8198Y6) |
+| 1 | Foam XPS 40 mm, plancha 1250 x 600 mm (Chovafoam T-IV) | Ala: 3 paneles de 1000 x 300 mm (cada plancha da 2; sobra una pieza de reserva) | 2 | 3,29 € | 6,58 € | 1 | verificado | [enlace](http://www.leroymerlin.es/leroyMerlinWebsite/productos/construccion/aislantes/ficha.html?idCat=85153&sku=10403666) |
+| 2 | Plancha foam 100 x 70 cm, 9,7 mm (fuselaje) | Fuselaje de 900 mm con sección máxima de 150 x 190 mm y cuadernas | 3 | 8,00 € | 24,00 € | 1 | estimado | [enlace](https://www.amazon.es/Plancha-interior-cart%C3%B3n-diferentes-grosores/dp/B08N1KHLRS) |
+| 3 | Plancha foam 100 x 70 cm, 5 mm (cola y cono) | Horizontal 600 x 320 mm, vertical en trapecio, cono de cola y suelos de la tolva | 2 | 8,00 € | 16,00 € | 1 | estimado | [enlace](https://www.amazon.es/Plancha-interior-cart%C3%B3n-diferentes-grosores/dp/B08N1KHLRS) |
+| 4 | Tubo de carbono mate 12 x 10 x 1000 mm | Larguero: 2 superpuestos en el panel central y 1 en cada panel exterior, sin cortar | 4 | 27,99 € | 111,96 € | 1 | estimado | [enlace](https://www.kitcarbono.com/productos/view/Twill12x10-Tubo-Fibra-de-Carbono-100-Matte-12mm-x-10mm-x-1000mm) |
+| 5 | Tubo de carbono mate 16 x 14 x 1000 mm | Botalón de 620 mm y 2 vainas de unión del ala de 180 mm | 1 | 31,95 € | 31,95 € | 1 | estimado | [enlace](https://www.kitcarbono.com/web_tienda/productos/view/CFT3-Tubo-Fibra-de-Carbono-100-Matte-16mm-x-14mm-x-1000mm) |
 | 6 | Película termoretráctil Hensons, 2 m x 0,62 m | Acabado del ala, fuselaje y empenaje (unos 3 m² en total) | 2 | 15,00 € | 30,00 € | 1 | estimado | [enlace](https://www.amazon.es/Pel%C3%ADcula-cobertura-pel%C3%ADcula-cubierta-termorretr%C3%A1ctil/dp/B0DHGY868S) |
-| 7 | Filamento PETG 1,75 mm, 1 kg (GEEETECH) | Tolva, tambor, soportes de servo y motor, bujes | 1 | 15,19 € | 15,19 € | 1 | verificado | [enlace](https://www.amazon.es/GEEETECH-Filamento-Impresora-Precisi%C3%B3n-Dimensional/dp/B08C2FXGZ1) |
+| 7 | Filamento PETG 1,75 mm, 1 kg (GEEETECH) | Disco de la tolva, trinquete, casquillos, soportes de servo y motor | 1 | 15,19 € | 15,19 € | 1 | verificado | [enlace](https://www.amazon.es/GEEETECH-Filamento-Impresora-Precisi%C3%B3n-Dimensional/dp/B08C2FXGZ1) |
 | 8 | Cianoacrilato 50 g + acelerante 200 ml | Uniones rápidas de foam y carbono | 1 | 16,50 € | 16,50 € | 1 | verificado | [enlace](https://www.leroymerlin.es/productos/pegamento-cianoacrilato-50-gr-con-acelerante-200ml-especial-materiales-porosos-multiusos-plasticos-maderas-porcelana-86300736.html) |
-| 9 | Epoxi de curado 5 min (2 tubos de 15 ml) | Unión de tubos de carbono en el larguero y los manguitos | 1 | 6,00 € | 6,00 € | 1 | estimado | [enlace](https://www.leroymerlin.es/productos/pegamento-epoxi-rapido-2-tubos-de-15-ml-68944092.html) |
+| 9 | Epoxi estructural lento (30 min o más), unos 200 g | Larguero, alma, vainas y costillas. El de 5 min no da tiempo a pegar 1 m | 1 | 15,00 € | 15,00 € | 1 | estimado | — |
 | 10 | Cinta de bisagra y cinta adhesiva | Bisagras de alerones, profundidad y timón | 1 | 8,00 € | 8,00 € | 1 | estimado | — |
-| 28 | Kit tren de aterrizaje triciclo (BESSTUUP, aluminio y plástico) | Prototipo del tren: morro + 2 principales (ruedas de 55 mm) | 1 | 30,00 € | 30,00 € | 1 | estimado | [enlace](https://www.amazon.es/BESSTUUP-Upgrade-Accesorios-Triciclo-aterrizaje/dp/B0BY7WBBP8) |
+| 28 | Contrachapado de abedul de 3 mm y de 8 mm | Costillas, bancadas y cuadernas (3 mm); alma del larguero, 1000 x 8 x 8 mm (8 mm) | 1 | 12,00 € | 12,00 € | 1 | estimado | — |
 | 29 | Ruedas 80–90 mm (2 principales) y 60 mm (1 de morro) | Ruedas para hierba o pista de tierra | 3 | 6,00 € | 18,00 € | 1 | estimado | — |
-| 30 | Perfil de aluminio 4 mm, 1 m | Patas del tren (2 principales de 280 mm y 1 de morro de 254 mm; 814 mm en total) | 1 | 12,00 € | 12,00 € | 1 | estimado | — |
+| 30 | Alambre de acero para muelles (cuerda de piano) de 5 mm y 4 mm, 1 m de cada | Tren principal en arco (5 mm) y pata de morro (4 mm) | 1 | 12,00 € | 12,00 € | 1 | estimado | — |
+| 33 | Varilla de fibra de vidrio de 10 mm, 2 m | 2 trozos de 300 mm dentro de los tubos exteriores del ala, lijados hasta que entren | 1 | 5,96 € | 5,96 € | 1 | verificado | [enlace](https://www.r-g.de/en/art/610001) |
+| 34 | Varilla de fibra de vidrio de 4 mm, 10 piezas de 2 m | Refuerzo de la cola (unos 2 m) y pasadores del ala | 1 | 12,04 € | 12,04 € | 1 | verificado | [enlace](https://www.r-g.de/en/art/610001) |
+| 35 | Tornillos de nailon M6 y tuercas de garra | Fijación del ala al fuselaje (4) | 1 | 6,00 € | 6,00 € | 1 | estimado | — |
 
 #### Herramientas
 
@@ -80,13 +83,15 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 | Nº | Material | Especificación / uso | Cant. | P. unit. | Subtotal | Fase | Precio | Enlace |
 |--:|---|---|--:|--:|--:|:-:|:-:|---|
 | 19 | ESC 80 A, 2–6S, con BEC 5 V (DaMohony) | Controlador del BR4114 (versión 80 A) | 1 | 49,98 € | 49,98 € | 1 | verificado | [enlace](https://www.amazon.es/Controlador-velocidad-escobillas-Quadcopter-Helic%C3%B3ptero/dp/B08HLZ5LWY) |
-| 20 | Batería LiPo 6S 10000 mAh 22,2 V (SSCYHT, XT60) | Alimentación principal para máxima autonomía (1,5 kg) | 1 | 85,00 € | 85,00 € | 1 | estimado | [enlace](https://www.amazon.es/SSCYHT-10000mAh-Bater%C3%ADas-Repuesto-22-2v10000mah/dp/B0FYDLHB18) |
+| 20 | Batería Li-ion 6S2P 9000 mAh, celdas 21700 Molicel P45B (Flywoo, XT60) | Alimentación principal (0,86 kg) | 1 | 87,44 € | 87,44 € | 1 | verificado | [enlace](https://aimdrones.es/products/flywoo-explorer-molicell-p45b-21700-6s2p-9000mah-lionpack-battery) |
+| 36 | Batería Li-ion 6S1P 4500 mAh Molicel P45B (Flywoo), opcional *(opcional, fuera del total)* | Segundo pack para larga distancia (0,43 kg) | 1 | 41,39 € | 41,39 € | 1 | estimado | [enlace](https://www.flywoo.net/products/flywoo-explorer-molicell-p45b-21700-6s1p-4500mah-lionpack-battery) |
 
 #### Servos
 
 | Nº | Material | Especificación / uso | Cant. | P. unit. | Subtotal | Fase | Precio | Enlace |
 |--:|---|---|--:|--:|--:|:-:|:-:|---|
-| 21 | Servo digital metal 20 kg (ANNIMOS, 6,8 V máx.) | 4 servos de control (alerones, profundidad, timón) + 1 para el tambor | 5 | 20,99 € | 104,95 € | 1 | verificado | [enlace](https://www.amazon.es/ANIMOO-Completo-Engranaje-Impermeable-controlar/dp/B0769DFJVK) |
+| 21 | Servo digital metálico 17 g, 3,5 kg·cm a 6 V (Emax ES3054) | 4 servos de control: 2 alerones, profundidad y timón | 4 | 13,99 € | 55,96 € | 1 | verificado | [enlace](https://rc-innovations.es/shop/sv00002412-emax-es3054-17g-3-5kg-metalico-digital-15414) |
+| 32 | Servo digital metal 20 kg (ANNIMOS, 6,8 V máx.) | Tambor de la tolva | 1 | 20,99 € | 20,99 € | 1 | verificado | [enlace](https://www.amazon.es/ANIMOO-Completo-Engranaje-Impermeable-controlar/dp/B0769DFJVK) |
 
 #### Alimentación
 
@@ -111,7 +116,7 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 | 31 | Acelerador Hailo AI HAT+ (opcional) *(opcional, fuera del total)* | Inferencia de IA en tiempo real para la Raspberry Pi 5 | 1 | 110,00 € | 110,00 € | 2 | estimado | — |
 
 **Ya lo tienes (no incluido en el total):** motor BR4114 KV 400, hélice APC 18x5.5, emisora y transmisor, ESP32, PCA9685 y Raspberry Pi 5 16 GB.  
-**No incluido:** envíos, IVA en tiendas fuera de la UE y aranceles de importación. (La nota del Excel original dice que tampoco incluye la batería de 10 Ah, pero la línea 20 sí la contabiliza: aquí se cuenta en el total. Ver [discrepancias](discrepancias-y-pendientes.md).)
+**No incluido:** envíos, IVA en tiendas fuera de la UE y aranceles de importación y el cargador. La batería y los tubos ya encargados sí se cuentan en el total.
 
 <!-- BOM:END -->
 
@@ -127,7 +132,7 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 | PETG impreso | Tolva 300 × 200 × 100 (2 piezas); tambor Ø180 con 6 celdas de 50 mm | 1 juego | Tolva, tambor, soporte del motor, bujes, soportes del tren |
 | Perfil de aluminio 4 mm | Patas principales 280 mm (×2), pata de morro ≈ 254 mm | 1 m | Tren de aterrizaje (informe 2.4 / 9.4b) |
 
-> ⚠ Foam, tolva, tren, batería y servos de esta página son aún los del diseño anterior: cambios en [rediseño §7](rediseno-tubos.md#7-cambios-en-la-compra).
+> ⚠ La lista de compra ya sigue el rediseño, pero las medidas de foam, tolva y tren de la tabla de arriba son las del diseño anterior: ver [rediseño §7](rediseno-tubos.md#7-cambios-en-la-compra).
 
 Los cortes del foam salen de las plantillas a escala 1:1 que se exportan en [9.2](construccion/9.2-diseno-xflr5-openvsp.md).
 Sobra material en las planchas: guárdalo para repetir piezas si fallan.

@@ -1,10 +1,10 @@
 # Hoja de diseño (línea base)
 
-> 🛑 **Calculado, no ensayado.** No vueles sin la [prueba de carga del ala](rediseno-tubos.md#6-antes-de-volar). La resistencia de los tubos es supuesta.
+> 🛑 **Calculado, no ensayado.** No vueles sin la [prueba de carga del ala](rediseno-tubos.md#6-antes-de-volar). No hay ficha de los tubos: ensáyalos uno a uno antes de pegarlos.
 
 Medidas vigentes tras el [rediseño con los tubos comprados](rediseno-tubos.md), donde están las razones. Los números
 salen de [`parametros.json`](../hardware/design/parametros.json) y se reproducen con `python3 tools/perf_calc.py`. Si otra
-página dice otra cosa, **manda esta**. El modelo OpenVSP y la lista de compra aún no recogen el rediseño.
+página dice otra cosa, **manda esta**. El modelo OpenVSP aún no recoge el rediseño.
 
 ![Plano](img/plano-rediseno.svg)
 
@@ -13,7 +13,7 @@ página dice otra cosa, **manda esta**. El modelo OpenVSP y la lista de compra a
 | Envergadura / cuerda / superficie | 3,00 m / 0,30 m / 0,90 m²; Clark Y; incidencia 4°; sin torsión ni barrido |
 | Paneles | Central de 1,00 m, plano; dos exteriores de 1,00 m, desmontables, con 3,5° de diedro |
 | Larguero central | 2 tubos 12/10 × 1000 superpuestos, centros a 20 mm, a 84 mm del borde de ataque; alma de abedul 8 × 8 mm |
-| Larguero exterior | 1 tubo 12/10 × 1000 por lado, de y = 0,32 a 1,32 m, a unos 100 mm del borde de ataque; varilla de abedul Ø10 de y = 0,40 a 0,70 m |
+| Larguero exterior | 1 tubo 12/10 × 1000 por lado, de y = 0,32 a 1,32 m, a unos 100 mm del borde de ataque; varilla de fibra de vidrio Ø10 de y = 0,40 a 0,70 m |
 | Unión | Vaina 16/14 × 180 mm por lado, de y = 0,32 a 0,50 m, entre dos costillas de contrachapado de 3 mm |
 | Alerones | 75 × 670 mm, de y = 0,75 a 1,42 m; 20° arriba / 12° abajo |
 
@@ -38,8 +38,8 @@ página dice otra cosa, **manda esta**. El modelo OpenVSP y la lista de compra a
 | Masas y prestaciones (±25 %) | Siembra | Larga distancia |
 |---|---:|---:|
 | Bolas | 300 (3,0 kg) | 250 (2,5 kg) |
-| Vacío / despegue (máximo 7,5 kg) | 4,15 / 7,15 kg | 4,58 / 7,08 kg |
+| Vacío / despegue (máximo 7,5 kg) | 4,20 / 7,20 kg | 4,63 / 7,13 kg |
 | CG | 27 % MAC, lleno o vacío (objetivo 25–30 %) | igual |
-| Autonomía a 45 / 48 / 50 km/h | 76 / 70 / 65 min | 115 / 105 / 99 min |
-| Pérdida (CLmax 1,33) | 35,2 km/h | 35,0 km/h |
+| Autonomía a 45 / 48 / 50 km/h | 75 / 69 / 65 min | 114 / 105 / 98 min |
+| Pérdida (CLmax 1,33) | 35,3 km/h | 35,2 km/h |
 | Crucero | 47–52 km/h | igual |

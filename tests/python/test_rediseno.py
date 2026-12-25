@@ -26,6 +26,11 @@ class PruebasRediseno(unittest.TestCase):
         self.assertGreaterEqual(D["larguero"]["tension_admisible_mpa"] / m["exterior"], 1.5)
         self.assertLess(pc.estructura_ala(D, 1)["flecha"], 0.10)
 
+    def test_el_ensayo_de_cada_tubo_cubre_el_vuelo_a_3g(self):
+        e = pc.estructura_ala(D, 3)
+        self.assertGreaterEqual(pc.ensayo_tubo(D)[0], 1.25 * max(e["exterior"], e["fin_varilla"], e["central"]))
+        self.assertLessEqual(pc.ensayo_tubo(D)[0], D["larguero"]["tension_admisible_mpa"])   # sin pasarse
+
     def test_la_flecha_coincide_con_la_mensula_uniforme(self):
         # con la misma rigidez en toda el ala, la integral debe dar q·L⁴/8EI
         import copy

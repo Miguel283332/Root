@@ -94,7 +94,7 @@
     "altura_suelta_m": 30,
     "mtow_diseno_kg": 7.2,
     "mtow_max_kg": 7.5,
-    "masa_calculo_prestaciones_kg": 7.15,
+    "masa_calculo_prestaciones_kg": 7.2,
     "diametro_bola_mm": 26
   },
   "masas_kg": {
@@ -117,7 +117,7 @@
       },
       {
         "nombre": "Ala",
-        "masa": 1.1,
+        "masa": 1.15,
         "x_m": 0.13
       },
       {
@@ -185,10 +185,10 @@
       "4 tubos 12/10": 0.215,
       "2 vainas 16/14": 0.03,
       "alma de contrachapado": 0.045,
-      "varillas de abedul": 0.03,
       "costillas": 0.05,
       "película": 0.13,
-      "adhesivo": 0.02
+      "adhesivo": 0.02,
+      "varillas de fibra de vidrio": 0.08
     }
   },
   "tren": {
@@ -246,13 +246,13 @@
     }
   },
   "larguero": {
-    "_nota": "DECISIÓN DEL PROPIETARIO: tubos ya comprados, 4 de 12x10x1000 y 1 de 16x14x1000 mm. Sin tiras de carbono. E y densidad: ficha de un tubo equivalente (Easy Composites 12x10: 64 GPa, 650 MPa a tracción, 53,6 g/m). La admisible de 500 MPa es SUPUESTA: falta la ficha de los comprados.",
+    "_nota": "DECISIÓN DEL PROPIETARIO: tubos ya comprados, 4 de 12x10x1000 y 1 de 16x14x1000 mm, sin ficha. Sin tiras de carbono. E y densidad: ficha de un tubo equivalente (Easy Composites 12x10: 64 GPa, 650 MPa a tracción, 53,6 g/m). La admisible de 400 MPa es SUPUESTA y prudente; cada tubo se comprueba antes de pegarlo con ensayo_tubo.",
     "od_mm": 12,
     "id_mm": 10,
     "longitud_mm": 1000,
     "cantidad": 4,
     "modulo_e_gpa": 64,
-    "tension_admisible_mpa": 500,
+    "tension_admisible_mpa": 400,
     "factor_carga_limite": 3.0,
     "central": {
       "semilongitud_m": 0.5,
@@ -276,13 +276,19 @@
       "separacion_costillas_m": 0.17
     },
     "varilla_interior": {
-      "material": "abedul",
-      "diametro_mm": 10,
-      "modulo_e_gpa": 12,
+      "material": "fibra de vidrio pultrusionada",
+      "diametro_mm": 9.5,
+      "modulo_e_gpa": 40,
       "y_inicio_m": 0.4,
-      "y_fin_m": 0.7
+      "y_fin_m": 0.7,
+      "_nota": "Varilla de 10 mm lijada hasta que entre en el tubo (≈ 9,5 mm)."
     },
-    "foam_ei_nm2": 7.5
+    "foam_ei_nm2": 7.5,
+    "ensayo_tubo": {
+      "luz_m": 0.9,
+      "masa_kg": 12.5,
+      "_nota": "Tubo solo, apoyado en los extremos y con el peso colgado en el centro."
+    }
   },
   "resistencia_parasita": {
     "_nota": "CD0 referido a 0,90 m². ESTIMACIÓN sin medir.",

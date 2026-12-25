@@ -131,10 +131,8 @@ def markdown(lineas) -> str:
                        f"{_eur(l.precio_unitario)} | {_eur(l.subtotal)} | {l.fase} | {precio} | {enlace} |")
         out.append("")
     out.append(f"**Ya lo tienes (no incluido en el total):** {YA_TIENES}.  ")
-    out.append("**No incluido:** envíos, IVA en tiendas fuera de la UE y aranceles de importación. "
-               "(La nota del Excel original dice que tampoco incluye la batería de 10 Ah, pero la "
-               "línea 20 sí la contabiliza: aquí se cuenta en el total. Ver "
-               "[discrepancias](discrepancias-y-pendientes.md).)")
+    out.append("**No incluido:** envíos, IVA en tiendas fuera de la UE y aranceles de importación y el cargador. "
+               "La batería y los tubos ya encargados sí se cuentan en el total.")
     return "\n".join(out)
 
 

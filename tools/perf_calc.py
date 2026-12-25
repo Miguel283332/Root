@@ -513,6 +513,14 @@ def estructura_ala(d: dict, n: float, masa_kg: float | None = None) -> dict:
             "costillas_n": f_cost, "alma": flujo / c["alma_mm"][0], "flecha": flecha}
 
 
+def ensayo_tubo(d: dict) -> tuple[float, float]:
+    """(tensión [MPa], flecha en el centro [mm]) del tubo 12/10 solo en el ensayo de flexión en tres puntos."""
+    l, g = d["larguero"], d["atmosfera"]["g_m_s2"]
+    p, luz = l["ensayo_tubo"]["masa_kg"] * g, l["ensayo_tubo"]["luz_m"]
+    i = tubo_inercia_mm4(l["od_mm"], l["id_mm"])
+    return tension_tubo_mpa(p * luz / 4, l["od_mm"], l["id_mm"]), p * (luz * 1000) ** 3 / (48 * l["modulo_e_gpa"] * 1000 * i)
+
+
 def tabla_estructura(d: dict) -> str:
     l = d["larguero"]
     n, adm = l["factor_carga_limite"], l["tension_admisible_mpa"]
@@ -523,11 +531,13 @@ def tabla_estructura(d: dict) -> str:
         f"TENSIONES A {n:g} g (admisible SUPUESTA {adm} MPa; se pide reserva >= 1,5)",
         fila("tramo central, dos tubos 12/10 superpuestos", "central"),
         fila("vaina 16/14 en la unión", "vaina"),
-        fila("tubo exterior 12/10 con varilla de abedul", "exterior"),
+        fila("tubo exterior 12/10 con varilla de fibra de vidrio", "exterior"),
         fila("tubo exterior donde acaba la varilla", "fin_varilla"),
         fila("(sin varilla sería)", "exterior_sin_varilla"),
         f"  alma de contrachapado: {en['alma']:.1f} MPa a cortante; cada costilla de la unión recibe {en['costillas_n']:.0f} N",
         f"FLECHA DE PUNTA: {e1['flecha'] * 1000:.0f} mm a 1 g; {en['flecha'] * 1000:.0f} mm a {n:g} g",
+        "ENSAYO DE CADA TUBO: {:.1f} kg en el centro de {:.2f} m -> {:.0f} MPa y {:.0f} mm de flecha si E es el supuesto".format(
+            l["ensayo_tubo"]["masa_kg"], l["ensayo_tubo"]["luz_m"], *ensayo_tubo(d)),
         "No incluye pandeo local, fatiga ni fallos de pegado: hace falta la prueba de carga antes de volar."])
 
 
