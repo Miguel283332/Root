@@ -1,0 +1,4 @@
+# Análisis aerodinámico: tools/vlm_ala.py, clmax_ala.py (numpy) y polar_2d.py (NeuralFoil).
+# El resto de tools/ solo usa la biblioteca estándar.
+numpy>=1.26
+neuralfoil>=0.3.2

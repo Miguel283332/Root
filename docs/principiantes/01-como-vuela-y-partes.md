@@ -47,7 +47,7 @@ pilotar**: suele acabar en accidente en el primer vuelo.
 
 | Parte | Qué es | Detalle de este proyecto |
 |---|---|---|
-| **Ala** | Dos **semialas** de foam XPS con un **larguero** (tubo de carbono de 12 mm) dentro, unidas en el centro por un **manguito** de carbono, y forradas con película termorretráctil | Perfil Clark Y 12 % (36 mm de grosor) |
+| **Ala** | Dos **semialas** de foam XPS con un **larguero** (tubo de carbono de 12 mm) dentro, unidas en el centro por una **pieza angulada** (3° de diedro), y forradas con película termorretráctil | Perfil Clark Y 12 % (36 mm de grosor) |
 | **Larguero** | El "hueso" del ala: aguanta la flexión | 12 mm al 25 % de la cuerda |
 | **Fuselaje** | La caja central donde va la batería, la electrónica y la tolva | Caja de foam de 900 mm |
 | **Botalón** | Tubo de carbono que sale hacia atrás y sostiene la cola y el motor | 500 mm, carbono 16/14 mm |
