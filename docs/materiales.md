@@ -122,10 +122,12 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 | Foam XPS 40 mm, plancha ~1200–1250 × 600 | 750 × 300 × 40 (2 piezas por semiala) | 4 planchas (2 de reserva) | Semialas del ala. Cada plancha da 2 piezas de 750 × 300 |
 | Foam 10 mm, plancha 1200 × 600 (≈ 9,7 mm en la lista) | Laterales 900 × 120; base y tapa 900 × 150; cuadernas 150 × 120 (×3) | 6 planchas | Fuselaje (caja de 900 mm) |
 | Foam 5 mm, plancha 1200 × 600 | Horizontal 600 × 320; vertical en trapecio (400 de alto, cuerda 460 → 290) | 1 plancha | Empenaje |
-| Tubo carbono 12/10 mm (necesita refuerzo: [S13](discrepancias-y-pendientes.md)) | 1000 | 4 | Larguero: 2 por semiala, cada uno cruza la junta entre piezas (250 mm en cada una) |
-| Tubo carbono 16/14 mm | Botalón 500 | 1 tubo de 1000 | Botalón de la cola (el manguito recto se descartó por el diedro) |
+| Tubo carbono 12/10 mm | 1000 | 4 | Larguero: 2 superpuestos en el panel central y 1 en cada panel exterior ([rediseño](rediseno-tubos.md)) |
+| Tubo carbono 16/14 mm | 620 + 2 × 180 | 1 tubo de 1000 | Botalón y las dos vainas de unión del ala ([rediseño](rediseno-tubos.md)) |
 | PETG impreso | Tolva 300 × 200 × 100 (2 piezas); tambor Ø180 con 6 celdas de 50 mm | 1 juego | Tolva, tambor, soporte del motor, bujes, soportes del tren |
 | Perfil de aluminio 4 mm | Patas principales 280 mm (×2), pata de morro ≈ 254 mm | 1 m | Tren de aterrizaje (informe 2.4 / 9.4b) |
+
+> ⚠ Foam, tolva, tren, batería y servos de esta página son aún los del diseño anterior: cambios en [rediseño §7](rediseno-tubos.md#7-cambios-en-la-compra).
 
 Los cortes del foam salen de las plantillas a escala 1:1 que se exportan en [9.2](construccion/9.2-diseno-xflr5-openvsp.md).
 Sobra material en las planchas: guárdalo para repetir piezas si fallan.

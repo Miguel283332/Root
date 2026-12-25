@@ -16,6 +16,7 @@ lista de materiales, el proceso de construcción y la documentación del softwar
 | Ver **todas las dimensiones y decisiones de diseño en una hoja** | [Hoja de diseño](diseno-final.md) |
 | Ver la **geometría final** del modelo (fuselaje, cola y ángulos del ala) y qué está medido | [9.2c Modelo OpenVSP](construccion/9.2c-modelo-openvsp.md) |
 | Saber **cómo de estable es** y qué tamaño tienen alerones, elevador y timón | [9.2d Estabilidad y mandos](construccion/9.2d-estabilidad-y-mandos.md) |
+| Entender **el rediseño con los tubos comprados** (sin tiras de carbono) | [Rediseño](rediseno-tubos.md) |
 | Saber **qué toca ahora** y cómo se organiza el trabajo | [Gestión](gestion.md) y los [hitos](https://github.com/Miguel283332/Root/milestones) |
 | Descargar **ArduPilot**, simular y configurar la controladora | [ArduPilot](ardupilot.md) |
 | Ver qué hay que **resolver antes de comprar o volar** | [Discrepancias y pendientes](discrepancias-y-pendientes.md) |

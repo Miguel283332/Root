@@ -1,5 +1,8 @@
 # Decisiones de diseño: motor, cola y despegue
 
+> ✅ **Actualización:** el [rediseño con los tubos comprados](rediseno-tubos.md) sustituye la unión central y el diedro uniforme (§5) y el
+> tren de aluminio (§3). Siguen vigentes el motor detrás, la incidencia de 4° y la cola convencional. Las cifras de esta página son las del diseño anterior.
+
 Preguntas: ¿motor delante o detrás?, ¿cola en V o en T?, y ¿qué hace falta para parecerse al MQ-9 sin
 complicar el primer avión? Las cifras salen de `python3 tools/perf_calc.py diseno`
 (datos en [`hardware/design/parametros.json`](../hardware/design/parametros.json)); son

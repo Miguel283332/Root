@@ -41,8 +41,8 @@ CA, epoxi, tubos de carbono 12/10 mm, película termorretráctil, secador o pist
 4. **Cortar.** Hilo caliente, avance **continuo, sin pararse** (si te paras, el hilo funde un surco). Haz
    primero una prueba en un resto. Corta de **borde de salida a borde de ataque y vuelve** apoyando el hilo
    en las plantillas.
-> 🛑 **Para aquí.** El tubo de 12 mm es el bueno, pero necesita un refuerzo que aún no está decidido
-> ([S13](../discrepancias-y-pendientes.md)). No pegues ni forres el ala hasta entonces.
+> 🛑 **Para aquí.** El ala ha cambiado: sigue el [rediseño](../rediseno-tubos.md#1-ala-tres-paneles-y-ninguna-unión-en-el-centro)
+> (tres paneles, sin unión en el centro) en lugar de los pasos de larguero y unión de esta página. No la forres antes de la prueba de carga.
 
 5. **Canal del larguero.** Marca la línea del 25 % de cuerda (75 mm desde el borde de ataque) y haz un canal
    de **12 mm**. Puedes empujar un tubo de latón de 12 mm **caliente** por esa línea sin girarlo, o usar una

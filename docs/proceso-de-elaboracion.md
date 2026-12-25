@@ -31,7 +31,7 @@ Supone que es tu **primer avión** (incluye aprender las herramientas).
 |--:|---|---:|---|---|---|
 | 0 | Compras y resolución de pendientes | 0 (5–10 días de envío) | [Materiales](materiales.md), [pendientes](discrepancias-y-pendientes.md) | Todo recibido | `hardware/bom/`, `tools/bom.py`; **pedir primero batería y hélice** (más plazo) |
 | 1 | Diseño | 8–10 | [9.2](construccion/9.2-diseno-xflr5-openvsp.md) | CLmax ≥ 1,2 y CG entre 25 y 30 % MAC | `tools/perf_calc.py`, `hardware/design/parametros.json` |
-| 2 | Ala | 14–18 | [9.3](construccion/9.3-ala.md) | Semialas sin alabeo > 3 mm, diedro 3°, ≤ 0,8 kg, prueba de carga superada | `tools/perf_calc.py estructura`; **bloqueada por [S13](discrepancias-y-pendientes.md)** |
+| 2 | Ala | 14–18 | [9.3](construccion/9.3-ala.md) | Paneles sin alabeo > 3 mm, diedro exterior 3,5°, ≈ 1,1 kg, prueba de carga superada | `tools/perf_calc.py estructura`; [rediseño](rediseno-tubos.md) |
 | 3 | Fuselaje, cola, motor y tren | 6–8 + 2–3 | [9.4](construccion/9.4-fuselaje-cola-y-motor.md), [9.4b](construccion/9.4b-tren-de-aterrizaje.md) | Cola alineada, motor centrado (< 1°); holgura de hélice ≥ 100 mm | — |
 | 4 | Tolva y tambor | 6–8 | [9.5](construccion/9.5-tolva-y-tambor.md) | 10 pulsos = 10 bolas | `seed_logic.lua` (cadencia, 6 celdas); falta la rueda libre mecánica ([S2](discrepancias-y-pendientes.md)) |
 | 5 | Electrónica fase 1 y banco | 8–10 | [9.6](construccion/9.6-electronica-fase-1.md), [9.7](construccion/9.7-pruebas-de-banco.md) | Curva empuje–gas medida; motor no gira con la emisora apagada | `firmware/esp32_fase1/` |

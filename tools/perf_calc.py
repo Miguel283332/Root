@@ -11,6 +11,7 @@ Los datos salen de hardware/design/parametros.json. Son modelos de primera aprox
     python3 tools/perf_calc.py diseno     # cola (volúmenes con la geometría del modelo, V equivalente), diedro, incidencia del ala, golpe de hélice
     python3 tools/perf_calc.py estabilidad  # punto neutro, margen estático, equilibrado, elevador, alerones y timón
     python3 tools/perf_calc.py estructura # flexión del larguero: tensión y flecha a 1 g y a la carga límite
+    python3 tools/perf_calc.py configuraciones  # tolva, carga útil, CG y autonomía de las dos configuraciones
     python3 tools/perf_calc.py electrico  # corriente, margen del ESC, fusible y tasa C de la batería
     python3 tools/perf_calc.py suelta 30 12.5   # adelanto de suelta (altura m, velocidad m/s)
 """
@@ -178,10 +179,11 @@ def punto_neutro_mac(a_ala: float, a_cola: float, st_s: float, brazo_cola_mac: f
 
 
 def d_np_fuselaje_mac(w_fuselaje_m: float, l_fuselaje_m: float, s_m2: float, mac_m: float,
-                      cl_alfa_ala_por_grado: float, k_f: float = 0.03) -> float:
+                      cl_alfa_ala_por_grado: float, k_f: float = 0.37) -> float:
     """Desplazamiento del punto neutro por el fuselaje [MAC] (Multhopp; negativo = hacia el morro).
 
-    dCm/dα = K_f·w²·l / (36,5·S·MAC) por grado; `k_f` ≈ 0,03 es un valor supuesto, no leído de la gráfica.
+    dCm/dα = K_f·w²·l / (36,5·S·MAC) por grado; `k_f` ≈ 0,37 sale de integrar Multhopp con la planta del fuselaje
+    y el ala a un tercio de la longitud. (Antes se usaba 0,03, diez veces menos: era de otra fórmula.)
     """
     return -(k_f * w_fuselaje_m ** 2 * l_fuselaje_m / (36.5 * s_m2 * mac_m)) / cl_alfa_ala_por_grado
 
@@ -224,7 +226,7 @@ def fuerza_cola_n(v: float, s_h: float, a_cola: float, tau: float, delta_deg: fl
 
 
 def fuerza_cola_rotacion_n(peso: float, x_cg: float, x_ruedas: float, x_cola: float) -> float:
-    """Fuerza de la cola para levantar el morro cuando el CG está delante de las ruedas principales (sin ayuda del ala)."""
+    """Fuerza de la cola para levantar el morro cuando el CG está delante de las ruedas principales (contando la sustentación del ala)."""
     return max(peso * (x_ruedas - x_cg) / (x_cola - x_ruedas), 0.0)
 
 
@@ -345,7 +347,7 @@ def tabla_diseno(d: dict) -> str:
     vs = v_perdida(w, a["superficie_m2"], a["clmax"])
     cl_cru = cl_vuelo(w, a["superficie_m2"], 45 / KMH)
     cl_lof = cl_vuelo(w, a["superficie_m2"], 1.2 * vs)
-    brazo = t["x_helice_m"] - t["x_principales_m"]
+    brazo = t["x_plano_helice_m"] - t["x_principales_m"]
     gam = a.get("diedro_semiala_deg", 0.0)
     cl_alfa = a.get("cl_alfa_vlm_por_grado", pendiente_cl_por_grado(a["alargamiento"]))
     clb = cl_beta_diedro(cl_alfa, gam)
@@ -371,50 +373,13 @@ def tabla_diseno(d: dict) -> str:
     if cnb:
         s.append(f"  Cn_beta del timón vertical = {cnb:+.3f} por rad -> Cl_beta/Cn_beta = {abs(clb) / cnb:.2f} "
                  "(orientativo: demasiado diedro frente al timón favorece el balanceo holandés; demasiado poco, la espiral)")
-    s += [f"HÉLICE PUSHER (brazo ruedas->hélice {brazo:.2f} m)",
-         f"  con la holgura del informe (50 mm): la hélice toca el suelo con solo "
-         f"{cabeceo_max_sin_golpe_deg(0.050, brazo):.1f}° de cabeceo",
-         f"  holgura necesaria para {t['cabeceo_despegue_max_deg']}° de rotación (LVL_PITCH de ArduPilot): "
-         f"{holgura_necesaria_m(t['cabeceo_despegue_max_deg'], brazo) * 1000:.0f} mm",
-         f"  holgura para 5° de rotación: {holgura_necesaria_m(5, brazo) * 1000:.0f} mm"]
-    if "pata_principal_m" in t:
-        r_h = d["propulsion"]["helice_diametro_in"] * IN / 2
-        kw = dict(radio_rueda_m=t["radio_rueda_principal_m"], radio_helice_m=r_h,
-                  ala_sobre_eje_m=t["ala_sobre_eje_botalon_m"], elevacion_motor_m=t["elevacion_motor_m"])
-        guia = t.get("pata_principal_guia_m", t["pata_principal_m"])
-        hol = holgura_helice_suelo_m(t["pata_principal_m"], **kw)
-        hol_g = holgura_helice_suelo_m(guia, **kw)
-        prof = profundidad_suelo_m(t["pata_principal_m"], t["radio_rueda_principal_m"], t["ala_sobre_eje_botalon_m"])
-        morro = pata_morro_nivelada_m(prof, t["morro_bajo_fuselaje_m"], t["radio_rueda_morro_m"])
-        s += [f"GEOMETRÍA DEL TREN (pata principal decidida {t['pata_principal_m'] * 1000:.0f} mm, rueda Ø{t['radio_rueda_principal_m'] * 2000:.0f} mm, "
-              f"ala {t['ala_sobre_eje_botalon_m'] * 1000:+.0f} mm sobre el eje del botalón, motor {t['elevacion_motor_m'] * 1000:+.0f} mm)",
-              f"  holgura de la hélice (hélice Ø{r_h * 2000:.0f} mm) con el avión nivelado: {hol * 1000:+.0f} mm "
-              f"(objetivo >= 70-100 mm); con la pata de la guía ({guia * 1000:.0f} mm): {hol_g * 1000:+.0f} mm",
-              f"  cabeceo máximo sin que la hélice toque el suelo: {cabeceo_max_sin_golpe_deg(hol, brazo):.1f}° "
-              f"(con la de la guía: {cabeceo_max_sin_golpe_deg(max(hol_g, 0.0), brazo):.1f}°)",
-              f"  pata principal necesaria para 100 mm: {pata_necesaria_m(0.100, **kw) * 1000:.0f} mm; para 70 mm: "
-              f"{pata_necesaria_m(0.070, **kw) * 1000:.0f} mm",
-              f"  pata de morro para quedar nivelado: {morro * 1000:.0f} mm "
-              f"(la guía dice {t.get('pata_morro_guia_m', 0) * 1000:.0f} mm)",
-              f"  aleta ventral: debería bajar {profundidad_aleta_ventral_m(r_h, t['x_principales_m'], t['x_plano_helice_m'], t['x_aleta_ventral_m'], 5, t['elevacion_motor_m']) * 1000:.0f} mm "
-              f"bajo el eje del botalón para tocar antes que la hélice a 5°: la de 100 × 100 mm de la guía no llega (descartada)"]
-        p, b = d["propulsion"], d["bateria"]
-        e_wh = b["capacidad_ah"] * p["celdas"] * p["v_nominal_celda"] * b["energia_util_frac"]
-        rho = d["atmosfera"]["rho_kg_m3"]
-
-        def minutos(cd0):
-            pw = potencia_electrica(w, a["superficie_m2"], 45 / KMH, cd0, a["alargamiento"], a["e_oswald"],
-                                    p["eficiencia_helice"], p["eficiencia_motor_esc"], rho)
-            return autonomia_min(e_wh, pw)
-
-        extra = t["pata_principal_m"] - guia
-        if extra > 0:
-            base = minutos(a["cd0"])
-            costes = []
-            for ancho in (0.004, 0.010, 0.020):
-                dcd = aumento_cd0_patas(extra, ancho, 2, a["superficie_m2"])
-                costes.append(f"{ancho * 1000:.0f} mm de canto frontal: CD0 +{dcd:.4f}, {minutos(a['cd0'] + dcd) - base:+.1f} min")
-            s.append(f"  coste de alargar las patas {extra * 1000:.0f} mm (autonomía a 45 km/h, {base:.0f} min): " + "; ".join(costes))
+    r_h = d["propulsion"]["helice_diametro_in"] * IN / 2
+    hol = t["eje_a_suelo_m"] - r_h
+    s += ["TREN Y HÉLICE",
+          f"  holgura de la hélice: {hol * 1000:.0f} mm; toca el suelo a {cabeceo_max_sin_golpe_deg(hol, brazo):.1f}° de cabeceo "
+          f"(despegue limitado a {t['cabeceo_despegue_max_deg']}°)",
+          f"  vuelco hacia atrás en parado: {vuelco_atras_deg(t['x_principales_m'], cg, t['eje_a_suelo_m']):.1f}° (CG supuesto en el eje del botalón)",
+          f"  carga en la rueda de morro: {(t['x_principales_m'] - cg) / (t['x_principales_m'] - t['x_morro_m']):.0%} del peso"]
     return "\n".join(s)
 
 
@@ -457,10 +422,10 @@ def tabla_estabilidad(d: dict) -> str:
     # rotación en el despegue (TKOFF_ROTATE_SPD = 12 m/s)
     f_disp = (fuerza_cola_n(12.0, c["horizontal_m2"], a_h, tau_e, mn["elevador"]["recorrido_deg"], rho)
               * mn["elevador"]["envergadura_m"] / h["envergadura_m"])      # el elevador deja un hueco central para el cono de cola
-    f_nec = fuerza_cola_rotacion_n(w, cg, d["tren"]["x_principales_m"], x_ac_h)
+    f_nec = fuerza_cola_rotacion_con_ala_n(d, w, cg, 12.0)
     return "\n".join([
         f"ESTABILIDAD LONGITUDINAL (CLα ala {a_w:.2f}/rad, cola {a_h:.2f}/rad, dε/dα {de_da:.2f})",
-        f"  punto neutro ala + cola: {x_np:.1%} MAC; fuselaje (Multhopp, K_f supuesto 0,03): {d_f:+.1%} MAC",
+        f"  punto neutro ala + cola: {x_np:.1%} MAC; fuselaje (Multhopp, K_f 0,37): {d_f:+.1%} MAC",
         f"  CG {x_cg:.1%} MAC -> margen estático {x_np + d_f - x_cg:.1%} MAC; con el CG en {lo:.0%}: {x_np + d_f - lo:.1%}; "
         f"en {hi:.0%}: {x_np + d_f - hi:.1%}",
         f"  CG trasero con margen del 5 %: {x_np + d_f - 0.05:.1%} MAC",
@@ -470,7 +435,7 @@ def tabla_estabilidad(d: dict) -> str:
         f"con incidencia de cola {mn['incidencia_cola_deg']:g}° -> elevador de equilibrado {d_elev:+.1f}° (negativo = borde de salida arriba)",
         f"ELEVADOR ({mn['elevador']['cuerda_rel']:.0%} de la cuerda, τ {tau_e:.2f})",
         f"  fuerza de la cola a 12 m/s con {mn['elevador']['recorrido_deg']}°: {f_disp:.1f} N frente a {f_nec:.1f} N necesarios "
-        f"para levantar el morro (margen x{f_disp / f_nec:.1f}, sin ayuda del ala)",
+        f"para levantar el morro (margen x{f_disp / f_nec:.1f}, contando la sustentación del ala)",
         f"ALERONES ({al['cuerda_rel']:.0%} de la cuerda, de y = {al['y_interior_m']} a {al['y_exterior_m']} m, τ {tau_a:.2f}; "
         f"recorrido {al['recorrido_arriba_deg']}° arriba / {al['recorrido_abajo_deg']}° abajo)",
         f"  Cl_δa = {cl_da:.3f} /rad, Cl_p = {cl_p:+.2f}; velocidad de alabeo con {d_med:g}° medios: "
@@ -502,36 +467,133 @@ def flecha_punta_m(momento_raiz: float, semienvergadura_m: float, e_gpa: float, 
     return momento_raiz * semienvergadura_m ** 2 / (4 * e_gpa * 1e9 * tubo_inercia_mm4(od_mm, id_mm) * 1e-12)
 
 
-def seccion_reforzada(momento_nm: float, semienvergadura_m: float, l: dict) -> tuple[float, float, float]:
-    """Tubo más una tira de carbono arriba y otra abajo (sección compuesta, unión perfecta al foam).
+def par_de_tubos_inercia_mm4(od_mm: float, id_mm: float, separacion_mm: float) -> float:
+    """Dos tubos iguales, uno sobre otro, unidos por un alma rígida a cortante (Steiner)."""
+    area = math.pi / 4 * (od_mm ** 2 - id_mm ** 2)
+    return 2 * (tubo_inercia_mm4(od_mm, id_mm) + area * (separacion_mm / 2) ** 2)
 
-    Devuelve (tensión en la tira [MPa], tensión en el tubo [MPa], flecha de punta [m]).
+
+def momento_ala_nm(m_raiz: float, y: float, semi: float) -> float:
+    """Momento a la distancia y del centro, con carga uniforme."""
+    return m_raiz * (1 - y / semi) ** 2
+
+
+def estructura_ala(d: dict, n: float, masa_kg: float | None = None) -> dict:
+    """Tensiones [MPa] y flecha [m] del larguero de tres tramos (docs/rediseno-tubos.md) a n g.
+
+    Hipótesis: carga uniforme (más severa que la real), foam solo donde no hay tubo, uniones pegadas sin deslizamiento.
     """
-    b = l["platabanda_propuesta"]
-    e_t, e_b, h = l["modulo_e_gpa"] * 1e3, b["modulo_e_gpa"] * 1e3, b["separacion_centros_mm"]   # MPa, mm
-    ei = e_t * tubo_inercia_mm4(l["od_mm"], l["id_mm"]) + e_b * 2 * b["ancho_mm"] * b["espesor_mm"] * (h / 2) ** 2
-    k = momento_nm * 1000 / ei                                                                   # curvatura [1/mm]
-    return (k * e_b * (h + b["espesor_mm"]) / 2, k * e_t * l["od_mm"] / 2,
-            momento_nm * 1000 * (semienvergadura_m * 1000) ** 2 / (4 * ei) / 1000)
+    a, l = d["ala"], d["larguero"]
+    comp = d["masas_kg"]["componentes"]
+    m = masa_kg or masas_y_cg(comp, d["masas_kg"]["carga_util"])[0]
+    m_ala = next(c["masa"] for c in comp if c["nombre"] == "Ala")
+    semi, od, di, e = a["envergadura_m"] / 2, l["od_mm"], l["id_mm"], l["modulo_e_gpa"]
+    c, x, v, r = l["central"], l["exterior"], l["vaina"], l["varilla_interior"]
+    m0 = momento_raiz_nm(m, m_ala, 2 * semi, n)
+    i_t, i_c = tubo_inercia_mm4(od, di), par_de_tubos_inercia_mm4(od, di, c["separacion_centros_mm"])
+    i_r = i_t + tubo_inercia_mm4(r["diametro_mm"], 0) * r["modulo_e_gpa"] / e      # inercia equivalente en carbono
+    y_j = c["semilongitud_m"]
+    m_j, m_r = momento_ala_nm(m0, y_j, semi), momento_ala_nm(m0, r["y_fin_m"], semi)
+
+    def ei(y):                                                                    # N·m²
+        i = i_c if y < y_j else i_r if y < r["y_fin_m"] else i_t
+        return e * i / 1000 if y < x["y_fin_m"] else l["foam_ei_nm2"]
+
+    pasos = 3000
+    dy = semi / pasos
+    flecha = sum(momento_ala_nm(m0, (k + 0.5) * dy, semi) / ei((k + 0.5) * dy) * (semi - (k + 0.5) * dy) * dy
+                 for k in range(pasos))
+    f_cost = m_j / v["separacion_costillas_m"]
+    q = 2 * m0 / semi                                                             # cortante en la raíz [N]
+    area = math.pi / 4 * (od ** 2 - di ** 2)
+    flujo = max(q, f_cost) * area * c["separacion_centros_mm"] / 2 / i_c           # flujo de cortante del alma [N/mm]
+    return {"m_raiz": m0, "m_union": m_j, "central": m0 * 1000 * (c["separacion_centros_mm"] + od) / 2 / i_c,
+            "vaina": tension_tubo_mpa(m_j, v["od_mm"], v["id_mm"]), "exterior": m_j * 1000 * od / 2 / i_r,
+            "exterior_sin_varilla": max(tension_tubo_mpa(m_j, od, di), 0.0), "fin_varilla": tension_tubo_mpa(m_r, od, di),
+            "costillas_n": f_cost, "alma": flujo / c["alma_mm"][0], "flecha": flecha}
 
 
 def tabla_estructura(d: dict) -> str:
-    a, l = d["ala"], d["larguero"]
-    b, od, di, adm = l["platabanda_propuesta"], l["od_mm"], l["id_mm"], l["tension_admisible_mpa"]
-    m = masas_y_cg(d["masas_kg"]["componentes"], d["masas_kg"]["carga_util"])[0]
-    m_ala = next(c["masa"] for c in d["masas_kg"]["componentes"] if c["nombre"] == "Ala")
-    env, n = a["envergadura_m"], l["factor_carga_limite"]
-    m1, mn = (momento_raiz_nm(m, m_ala, env, k) for k in (1, n))
-    solo = tension_tubo_mpa(mn, od, di)
-    tira, tubo, _ = seccion_reforzada(mn, env / 2, l)
-    veredicto = lambda t: f"reserva {adm / t:.2f} {'OK' if adm / t >= 1.5 else 'INSUFICIENTE'}"   # noqa: E731
+    l = d["larguero"]
+    n, adm = l["factor_carga_limite"], l["tension_admisible_mpa"]
+    e1, en = estructura_ala(d, 1), estructura_ala(d, n)
+    fila = lambda t, k: f"  {t}: {en[k]:.0f} MPa, reserva {adm / en[k]:.2f}"          # noqa: E731
     return "\n".join([
-        f"Momento flector en la raíz: {m1:.1f} N·m a 1 g; {mn:.0f} N·m a {n:g} g ({m:.2f} kg)",
-        f"Tubo Ø{od}/{di} solo:  {solo:.0f} MPa a {n:g} g, {veredicto(solo)}; "
-        f"flecha a 1 g {flecha_punta_m(m1, env / 2, l['modulo_e_gpa'], od, di) * 1000:.0f} mm",
-        f"Mismo tubo + tiras de carbono {b['ancho_mm']}x{b['espesor_mm']} mm arriba y abajo: tira {tira:.0f} MPa, tubo {tubo:.0f} MPa a {n:g} g, "
-        f"{veredicto(tira)}; flecha a 1 g {seccion_reforzada(m1, env / 2, l)[2] * 1000:.0f} mm",
-        f"Reserva = {adm} MPa supuestos / tensión; se pide >= 1,5. No incluye la unión central, los empalmes, el pandeo ni la cola de las tiras."])
+        f"Momento en el centro: {e1['m_raiz']:.1f} N·m a 1 g; {en['m_raiz']:.0f} N·m a {n:g} g. En la unión (y = 0,50 m): {en['m_union']:.0f} N·m a {n:g} g",
+        f"TENSIONES A {n:g} g (admisible SUPUESTA {adm} MPa; se pide reserva >= 1,5)",
+        fila("tramo central, dos tubos 12/10 superpuestos", "central"),
+        fila("vaina 16/14 en la unión", "vaina"),
+        fila("tubo exterior 12/10 con varilla de abedul", "exterior"),
+        fila("tubo exterior donde acaba la varilla", "fin_varilla"),
+        fila("(sin varilla sería)", "exterior_sin_varilla"),
+        f"  alma de contrachapado: {en['alma']:.1f} MPa a cortante; cada costilla de la unión recibe {en['costillas_n']:.0f} N",
+        f"FLECHA DE PUNTA: {e1['flecha'] * 1000:.0f} mm a 1 g; {en['flecha'] * 1000:.0f} mm a {n:g} g",
+        "No incluye pandeo local, fatiga ni fallos de pegado: hace falta la prueba de carga antes de volar."])
+
+
+# ---------------------------------------------------------------- tolva y tren
+def capacidad_tolva(d: dict) -> tuple[float, int]:
+    """(volumen útil [L], bolas que caben). El suelo sube con pendiente desde el disco hacia los dos extremos."""
+    t = d["tolva"]
+    largo = t["x_fin_m"] - t["x_ini_m"]
+    ala = (largo - t["diametro_disco_m"]) / 2
+    v = t["ancho_interior_m"] * (largo * t["altura_m"] - ala * ala * math.tan(math.radians(t["angulo_suelo_deg"])))
+    v_bola = math.pi / 6 * (d["mision"]["diametro_bola_mm"] / 1000) ** 3
+    return v * 1000, int(v * t["empaquetado"] / v_bola)
+
+
+def vuelco_atras_deg(x_ruedas: float, x_cg: float, altura_cg: float) -> float:
+    """Cabeceo a partir del cual el avión parado cae sobre la cola."""
+    return math.degrees(math.atan((x_ruedas - x_cg) / altura_cg))
+
+
+def fuerza_cola_rotacion_con_ala_n(d: dict, peso: float, x_cg: float, v: float) -> float:
+    """Fuerza hacia abajo en la cola para levantar el morro a v [m/s], con la sustentación y el Cm del ala (fuselaje nivelado)."""
+    a, t, h = d["ala"], d["tren"], d["cola"]["horizontal"]
+    q_s = 0.5 * d["atmosfera"]["rho_kg_m3"] * v * v * a["superficie_m2"]
+    cl = pendiente_cl_por_grado(a["alargamiento"]) * (a["incidencia_deg"] - a["alpha0_deg"])
+    m = (peso * (t["x_principales_m"] - x_cg) - q_s * cl * (t["x_principales_m"] - 0.25 * a["cuerda_m"])
+         - a["cm_ac"] * q_s * a["cuerda_m"])
+    return m / (h["x_borde_ataque_m"] + 0.25 * h["cuerda_m"] - t["x_principales_m"])
+
+
+def energia_util_wh(d: dict, capacidad_ah: float | None = None) -> float:
+    b = d["bateria"]
+    v = b.get("v_nominal_celda", d["propulsion"]["v_nominal_celda"])
+    return (capacidad_ah or b["capacidad_ah"]) * d["propulsion"]["celdas"] * v * b["energia_util_frac"]
+
+
+def configuraciones(d: dict) -> list[dict]:
+    """Las dos formas de cargar el avión: siembra (más bolas) y larga distancia (un pack más)."""
+    a, p, b, k = d["ala"], d["propulsion"], d["bateria"], d["masas_kg"]
+    x = b["pack_extra"]
+    pack = {"nombre": "pack extra", "masa": x["masa_kg"], "x_m": x["x_m"]}
+    casos = [("Siembra", k["componentes"], k["carga_util"]["masa"], b["capacidad_ah"]),
+             ("Larga distancia", k["componentes"] + [pack], x["bolas"] * d["mision"]["masa_bola_g"] / 1000,
+              b["capacidad_ah"] + x["capacidad_ah"])]
+    out = []
+    for nombre, comp, carga, ah in casos:
+        m0, x0 = masas_y_cg(comp)
+        m1, x1 = masas_y_cg(comp, {"masa": carga, "x_m": k["carga_util"]["x_m"]})
+        e_wh, w = energia_util_wh(d, ah), peso_n(m1)
+        c = {"nombre": nombre, "carga": carga, "vacio": m0, "mtow": m1, "cg_vacio": x0 / a["cuerda_m"], "cg": x1 / a["cuerda_m"],
+             "wh": e_wh, "vs": v_perdida(w, a["superficie_m2"], a["clmax_3d_estimado"]) * KMH}
+        for v in (45, 48, 50):
+            pw = potencia_electrica(w, a["superficie_m2"], v / KMH, a["cd0"], a["alargamiento"], a["e_oswald"],
+                                    p["eficiencia_helice"], p["eficiencia_motor_esc"])
+            c[f"min_{v}"] = autonomia_min(e_wh, pw)
+        out.append(c)
+    return out
+
+
+def tabla_configuraciones(d: dict) -> str:
+    v, n = capacidad_tolva(d)
+    s = [f"Tolva: {v:.1f} L útiles, unas {n} bolas de {d['mision']['diametro_bola_mm']} mm"]
+    for c in configuraciones(d):
+        s.append(f"{c['nombre']}: carga {c['carga']:.1f} kg, vacío {c['vacio']:.2f} kg, despegue {c['mtow']:.2f} kg, "
+                 f"CG {c['cg_vacio']:.1%} -> {c['cg']:.1%} MAC, {c['wh']:.0f} Wh útiles, pérdida {c['vs']:.1f} km/h, "
+                 f"autonomía {c['min_45']:.0f} / {c['min_48']:.0f} / {c['min_50']:.0f} min a 45 / 48 / 50 km/h")
+    return "\n".join(s)
 
 
 def corriente_a(p_w: float, v: float) -> float:
@@ -540,8 +602,8 @@ def corriente_a(p_w: float, v: float) -> float:
 
 def tabla_electrico(d: dict) -> str:
     p, b = d["propulsion"], d["bateria"]
-    v = p["celdas"] * p["v_nominal_celda"]
-    v_min = p["celdas"] * 3.5            # umbral de failsafe de batería baja (3,5 V/celda)
+    v = p["celdas"] * b["v_nominal_celda"]
+    v_min = p["celdas"] * b["v_min_celda"]            # umbral de failsafe de batería baja
     i_max = corriente_a(p["potencia_max_w"], v)
     i_max_baja = corriente_a(p["potencia_max_w"], v_min)
     w = peso_n(d["mision"]["masa_calculo_prestaciones_kg"], d["atmosfera"]["g_m_s2"])
@@ -550,7 +612,7 @@ def tabla_electrico(d: dict) -> str:
          f"Motor: {p['motor']} — {p['motor_tipo']}",
          f"ESC: {p['esc_tipo']}",
          f"Corriente a gas pleno ({p['potencia_max_w']} W): {i_max:.0f} A a {v:.1f} V; "
-         f"{i_max_baja:.0f} A si la batería cae a {v_min:.1f} V (3,5 V/celda)",
+         f"{i_max_baja:.0f} A si la batería cae a {v_min:.1f} V ({b['v_min_celda']:g} V/celda)",
          f"  límite del motor: {p['corriente_max_a']} A -> {i_max_baja / p['corriente_max_a']:.0%} del límite en el peor caso",
          f"  margen del ESC ({p['esc_corriente_continua_a']} A): x{p['esc_corriente_continua_a'] / i_max:.2f} "
          f"({p['esc_corriente_continua_a'] / i_max_baja:.2f} con la batería baja; se recomienda >= 1,25)",
@@ -587,7 +649,7 @@ def tabla_crucero(d: dict) -> str:
     w = peso_n(d["mision"]["masa_calculo_prestaciones_kg"], d["atmosfera"]["g_m_s2"])
     vs = v_perdida(w, a["superficie_m2"], a["clmax"], rho)
     vs_f = v_perdida(w, a["superficie_m2"], a["clmax_con_flaps"], rho)
-    e_wh = b["capacidad_ah"] * p["celdas"] * p["v_nominal_celda"] * b["energia_util_frac"]
+    e_wh = energia_util_wh(d)
     vp = v_paso(p["kv"], p["celdas"], p["v_nominal_celda"], p["helice_paso_in"])
     s = [f"Pérdida: {vs * KMH:.1f} km/h (CLmax {a['clmax']}), {vs_f * KMH:.1f} km/h con flaps "
          f"(CLmax {a['clmax_con_flaps']}) — el diseño actual no lleva flaps",
@@ -623,18 +685,6 @@ def tabla_masas(d: dict) -> str:
     ok = lo <= x1 / cuerda <= hi
     s.append(f"Objetivo {lo:.0%}-{hi:.0%} MAC: {'OK' if ok else 'FUERA'}; "
              f"MTOW de diseño {d['mision']['mtow_diseno_kg']} kg, máximo {d['mision']['mtow_max_kg']} kg")
-    # Escenario con la masa de la ficha de la batería (la hoja de materiales dice 1,5 kg; el informe usa 1,4 kg)
-    real = [dict(c) for c in comp]
-    real[0]["masa"] = d["bateria"]["masa_ficha_kg"]
-    m0r, x0r = masas_y_cg(real)
-    m1r, x1r = masas_y_cg(real, carga)
-    s.append(f"Con la batería de la ficha ({real[0]['masa']:g} kg): vacío {m0r:.2f} kg, CG {x0r * 1000:+.1f} mm "
-             f"({x0r / cuerda:.1%} MAC); cargado {m1r:.2f} kg, CG {x1r * 1000:+.1f} mm ({x1r / cuerda:.1%} MAC) "
-             f"-> {'OK' if lo <= x1r / cuerda <= hi and lo <= x0r / cuerda <= hi else 'FUERA del objetivo en vacío'}")
-    x_obj = x1  # el CG de referencia del informe (80 mm)
-    dx = desplazamiento_para_cg(real, carga, 0, x_obj)
-    s.append(f"  para devolver el CG a {x_obj * 1000:.0f} mm: mover la batería {dx * 1000:+.0f} mm "
-             f"(de {real[0]['x_m']:+.3f} a {real[0]['x_m'] + dx:+.3f} m)")
     return "\n".join(s)
 
 
@@ -649,7 +699,8 @@ def main(argv=None) -> int:
               f"adelanto {x:.1f} m (sin viento)")
         return 0
     tablas = {"empuje": tabla_empuje, "crucero": tabla_crucero, "masas": tabla_masas, "electrico": tabla_electrico,
-              "diseno": tabla_diseno, "estabilidad": tabla_estabilidad, "estructura": tabla_estructura}
+              "diseno": tabla_diseno, "estabilidad": tabla_estabilidad, "estructura": tabla_estructura,
+              "configuraciones": tabla_configuraciones}
     if cmd == "todo":
         for n, f in tablas.items():
             print(f"=== {n} ===\n{f(d)}\n")

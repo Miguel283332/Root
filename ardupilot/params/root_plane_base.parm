@@ -62,7 +62,7 @@ TERRAIN_ENABLE,1
 # bit 0 = todos los modos. Copiar los .DAT de SRTM a APM/terrain/ en la SD
 TERRAIN_FOLLOW,1
 
-# ---- Failsafes (informe 9.10: radio perdida -> RTL, 3,5 V/celda -> RTL) ------
+# ---- Failsafes (informe 9.10: radio perdida -> RTL, batería Li-ion a 3,4 V/celda -> RTL) ------
 THR_FAILSAFE,1
 THR_FS_VALUE,950
 # fallo corto: en AUTO sigue la misión; en manual, círculo
@@ -71,18 +71,18 @@ FS_SHORT_ACTN,0
 FS_LONG_ACTN,1
 # tensión y corriente analógicas
 BATT_MONITOR,4
-# mAh (6S 10000 mAh)
-BATT_CAPACITY,10000
-# V = 3,5 V x 6 celdas
-BATT_LOW_VOLT,21
+# mAh (Li-ion 6S2P; con el pack extra, 13500)
+BATT_CAPACITY,9000
+# V = 3,4 V x 6 celdas (Li-ion; con LiPo, 21)
+BATT_LOW_VOLT,20.4
 # RTL
 BATT_FS_LOW_ACT,2
 # V = 3,3 V x 6 celdas
-BATT_CRT_VOLT,19.8
+BATT_CRT_VOLT,19.2
 # RTL
 BATT_FS_CRT_ACT,2
 # V = 3,8 V x 6 celdas (lista de revisión prevuelo 9.11)
-BATT_ARM_VOLT,22.8
+BATT_ARM_VOLT,23.4
 # La calibración del sensor (BATT_VOLT_MULT / BATT_AMP_PERVLT) depende de la placa:
 # ver matek_h743_wing_v3.parm. Un valor erróneo desactiva en silencio el failsafe.
 
