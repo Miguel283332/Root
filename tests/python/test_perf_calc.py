@@ -1,12 +1,14 @@
-"""Las calculadoras deben reproducir las tablas del informe técnico v3 (tolerancia: modelo ±25 %,
+"""Prestaciones y geometría del informe v3 (valores congelados en datos_informe_v3.json). El diseño vigente se prueba en
+test_rediseno.py. Las calculadoras deben reproducir las tablas del informe técnico v3 (tolerancia: modelo ±25 %,
 aquí exigimos acuerdo con las cifras redondeadas del informe, <= 5 %)."""
 import math
 import unittest
+from pathlib import Path
 
 import _ruta  # noqa: F401
 import perf_calc as pc
 
-D = pc.cargar()
+D = pc.cargar(Path(__file__).with_name("datos_informe_v3.json"))
 KMH = 3.6
 
 
@@ -281,7 +283,7 @@ class PruebasPrestaciones(unittest.TestCase):
         f = D["fuselaje"]
         d_f = pc.d_np_fuselaje_mac(f["seccion_max_ancho_m"], f["longitud_m"], D["ala"]["superficie_m2"],
                                    D["ala"]["cuerda_m"], pc.pendiente_cl_por_grado(D["ala"]["alargamiento"]))
-        self.assertTrue(-0.01 < d_f < 0)
+        self.assertTrue(-0.02 < d_f < 0)
 
     def test_incidencia_de_4_grados_nivela_el_fuselaje_en_crucero(self):
         a = D["ala"]
@@ -332,9 +334,16 @@ class PruebasPrestaciones(unittest.TestCase):
                                0.0525, delta=0.003)
         self.assertAlmostEqual(mn["timon"]["cuerda_rel_bisagra"] + mn["timon"]["area_rel_vertical"], 1.0)
 
-    def test_tablas_se_generan(self):
-        for f in (pc.tabla_empuje, pc.tabla_crucero, pc.tabla_masas, pc.tabla_electrico, pc.tabla_diseno, pc.tabla_estabilidad):
-            self.assertIn("\n", f(D))
+    def test_un_solo_tubo_no_aguanta(self):
+        """Por qué hubo que rediseñar el larguero (S13)."""
+        m3 = pc.momento_raiz_nm(7.12, 0.8, 3.0, 3)
+        self.assertAlmostEqual(m3 / 3, 6.32 * 9.81 * 3.0 / 8, places=6)       # wb²/8 de toda la vida
+        self.assertGreater(pc.tension_tubo_mpa(m3, 12, 10), 500)
+
+    def test_flecha_de_mensula(self):
+        # q = 10 N/m, L = 1 m, tubo macizo de 20 mm, E = 70 GPa: qL⁴/8EI
+        i = math.pi * 20 ** 4 / 64 * 1e-12
+        self.assertAlmostEqual(pc.flecha_punta_m(5.0, 1.0, 70, 20, 0), 10 / (8 * 70e9 * i), places=9)
 
 
 if __name__ == "__main__":

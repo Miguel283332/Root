@@ -1,5 +1,5 @@
 {
-  "_comentario": "Parámetros de diseño de partida (informe técnico v3). Única fuente de verdad para tools/perf_calc.py y los tests. Son estimaciones de primera aproximación (±25 %): medir en banco y en vuelo.",
+  "_comentario": "Parámetros de diseño vigentes (rediseño con los tubos ya comprados, docs/rediseno-tubos.md). Única fuente de verdad para tools/perf_calc.py. Son estimaciones de primera aproximación (±25 %): medir en banco y en vuelo. Los valores del informe v3 están congelados en tests/python/datos_informe_v3.json.",
   "atmosfera": {
     "rho_kg_m3": 1.225,
     "g_m_s2": 9.81
@@ -12,7 +12,7 @@
     "perfil": "Clark Y 12 %",
     "clmax": 1.2,
     "clmax_con_flaps": 1.5,
-    "cd0": 0.03,
+    "cd0": 0.0272,
     "e_oswald": 0.8,
     "alpha0_deg": -3.65,
     "_nota_alpha0": "ángulo de sustentación nula del Clark Y: -3,65° con XFoil 6.99 real (Re 2,6e5, Ncrit 9; NeuralFoil: -3,72°). El informe usaba -4,5°. Datos en docs/construccion/datos/.",
@@ -22,22 +22,73 @@
     "barrido_deg": 0.0,
     "torsion_deg": 0.0,
     "diedro_semiala_deg": 3.0,
-    "_nota_diedro": "Decisión de diseño (docs/decisiones-de-diseno.md §5): 3° por semiala. Coste en autonomía ≈ 0,1 min; Cl_beta ≈ -0,063 por rad.",
+    "_nota_diedro": "Panel central plano (|y| < 0,5 m) y paneles exteriores a 3,5°. diedro_semiala_deg es el diedro uniforme equivalente en alabeo (3,5° · (1 - (0,5/1,5)²) = 3,1°).",
     "cm_ac": -0.083,
     "_nota_cm_ac": "momento de cabeceo del Clark Y al cuarto de cuerda a CL ≈ 0,7-0,8, Re 2,6e5 (NeuralFoil, tools/polar_2d.py): -0,084 a α = 3°. Confirmar en XFLR5.",
     "cl_alfa_vlm_por_grado": 0.0846,
-    "_nota_cl_alfa": "pendiente CL-alfa del ala plana de tools/vlm_ala.py (VLM, AR 10); menor que la teórica (0,090) a propósito: es la cifra conservadora para la estabilidad de alabeo"
+    "_nota_cl_alfa": "pendiente CL-alfa del ala plana de tools/vlm_ala.py (VLM, AR 10); menor que la teórica (0,090) a propósito: es la cifra conservadora para la estabilidad de alabeo",
+    "_nota_cd0": "suma de resistencia_parasita (estimación por componentes); el informe suponía 0,030 sin contar la tolva colgada",
+    "diedro_panel_exterior_deg": 3.5
   },
   "fuselaje": {
     "longitud_m": 1.4,
     "x_morro_m": -0.45,
     "x_final_m": 0.95,
-    "seccion_max_ancho_m": 0.15,
-    "seccion_max_alto_m": 0.12,
+    "seccion_max_ancho_m": 0.16,
+    "seccion_max_alto_m": 0.19,
+    "z_techo_m": 0.06,
+    "z_panza_m": -0.13,
     "seccion_final_m": 0.04,
     "botalon_diametro_m": 0.016,
-    "botalon_longitud_m": 0.5,
-    "_nota": "Modelo OpenVSP (docs/construccion/9.2c-modelo-openvsp.md). Cuerpo fusiforme con cono de cola; la carena del cono NO está en la tabla de masas (S11)."
+    "botalon_longitud_m": 0.62,
+    "x_botalon_m": [
+      0.33,
+      0.95
+    ],
+    "longitud_caja_m": 0.9,
+    "_nota": "z = 0 es el eje del botalón y de la hélice. Forma continua definida en tools/fuselaje.py: morro elíptico, panza con el máximo solo bajo el disco y cola que cierra sin codos. El ala se encastra 12 mm en el techo. equipos_m: x, z del centro y largo, ancho, alto (SUPUESTOS). El modelo OpenVSP aún tiene un fuselaje anterior.",
+    "forma": {
+      "x_fin_morro_m": -0.06,
+      "z_punta_m": -0.035,
+      "x_cola_techo_m": 0.25,
+      "x_cola_panza_m": 0.15,
+      "x_cola_ancho_m": 0.24,
+      "radio_esquina_m": 0.03,
+      "pared_m": 0.01,
+      "factor_imperfecciones": 1.2,
+      "cuadernas_x_m": [
+        -0.43,
+        -0.4,
+        -0.35,
+        -0.25,
+        -0.12,
+        0.0,
+        0.15,
+        0.3,
+        0.33,
+        0.45,
+        0.6,
+        0.75,
+        0.9,
+        0.95
+      ]
+    },
+    "equipos_m": {
+      "batería": [
+        -0.186,
+        -0.045,
+        0.14,
+        0.07,
+        0.045
+      ],
+      "electrónica": [
+        -0.28,
+        -0.005,
+        0.14,
+        0.07,
+        0.03
+      ]
+    }
   },
   "propulsion": {
     "motor": "BR4114 KV 400",
@@ -58,116 +109,145 @@
     "conector_potencia": "XT60 (60 A continuos): a gas pleno se trabaja al 90 %, valorar XT90"
   },
   "bateria": {
-    "capacidad_ah": 10.0,
-    "energia_util_frac": 0.8,
-    "masa_kg": 1.4,
-    "masa_ficha_kg": 1.5,
+    "tipo": "Li-ion 6S2P de celdas 21700 Molicel P45B (o equivalente)",
+    "capacidad_ah": 9.0,
+    "v_nominal_celda": 3.6,
+    "energia_util_frac": 0.85,
+    "masa_kg": 0.87,
+    "masa_ficha_kg": 0.861,
     "tasa_c_continua_min": 10,
-    "_nota_masa": "masa_kg = valor del informe (1,4 kg); masa_ficha_kg = la de la ficha del producto de la hoja de materiales (1,5 kg)"
+    "v_min_celda": 3.4,
+    "pack_extra": {
+      "tipo": "6S1P de las mismas celdas, en paralelo, colgado bajo el ala en el CG",
+      "capacidad_ah": 4.5,
+      "masa_kg": 0.435,
+      "x_m": 0.08,
+      "bolas": 250
+    },
+    "_nota": "Ficha del pack Flywoo 6S2P: 860,7 g; 6S1P: 433,7 g. Celda: 45 A continuos (90 A en 2P), pero el vendedor del pack anuncia 45 A: medir temperatura y caída de tensión a gas pleno en banco."
   },
   "mision": {
-    "bolas": 250,
+    "bolas": 300,
     "masa_bola_g": 10,
     "v_crucero_kmh": [
-      45,
-      50
+      47,
+      52
     ],
     "altura_suelta_m": 30,
-    "mtow_diseno_kg": 7.1,
+    "mtow_diseno_kg": 7.3,
     "mtow_max_kg": 7.5,
-    "masa_calculo_prestaciones_kg": 6.9
+    "masa_calculo_prestaciones_kg": 7.24,
+    "diametro_bola_mm": 26
   },
   "masas_kg": {
-    "_nota": "x_m = posición desde el borde de ataque (+ hacia la cola). Tabla 2.2 del informe.",
+    "_nota": "x_m = posición desde el borde de ataque (+ hacia la cola). ESTIMADAS: pesar cada pieza y corregir.",
     "componentes": [
       {
-        "nombre": "Batería 6S 10 Ah (morro, delante del ala)",
-        "masa": 1.4,
-        "x_m": -0.18
+        "nombre": "Batería Li-ion 6S2P 9 Ah",
+        "masa": 0.87,
+        "x_m": -0.186
       },
       {
         "nombre": "Electrónica de vuelo",
         "masa": 0.45,
-        "x_m": -0.25
+        "x_m": -0.28
       },
       {
         "nombre": "RPi 5 + cámara",
         "masa": 0.1,
-        "x_m": -0.2
+        "x_m": -0.35
       },
       {
         "nombre": "Ala",
-        "masa": 0.8,
-        "x_m": 0.15
+        "masa": 1.15,
+        "x_m": 0.13
       },
       {
-        "nombre": "Fuselaje",
-        "masa": 0.4,
+        "nombre": "Fuselaje con botalón y cono de cola",
+        "masa": 0.43,
+        "x_m": 0.13
+      },
+      {
+        "nombre": "Empenaje con varillas de fibra de vidrio",
+        "masa": 0.16,
+        "x_m": 0.72
+      },
+      {
+        "nombre": "Motor + hélice",
+        "masa": 0.32,
+        "x_m": 0.95
+      },
+      {
+        "nombre": "ESC",
+        "masa": 0.1,
+        "x_m": -0.12
+      },
+      {
+        "nombre": "Servos de alerones (2 de 25 g)",
+        "masa": 0.05,
         "x_m": 0.2
       },
       {
-        "nombre": "Empenaje",
-        "masa": 0.2,
-        "x_m": 0.7
+        "nombre": "Servos de cola (2 de 25 g)",
+        "masa": 0.05,
+        "x_m": 0.35
       },
       {
-        "nombre": "Motor + ESC + hélice",
-        "masa": 0.42,
-        "x_m": 0.9
-      },
-      {
-        "nombre": "Servos (5)",
-        "masa": 0.3,
-        "x_m": 0.15
-      },
-      {
-        "nombre": "Tolva vacía + tambor",
-        "masa": 0.3,
+        "nombre": "Servo del tambor (60 g)",
+        "masa": 0.06,
         "x_m": 0.08
       },
       {
-        "nombre": "Tren principal (2 conjuntos)",
-        "masa": 0.14,
-        "x_m": 0.12
+        "nombre": "Tolva interior + tambor",
+        "masa": 0.2,
+        "x_m": 0.08
+      },
+      {
+        "nombre": "Tren principal (alambre de acero de 5 mm, carenado)",
+        "masa": 0.22,
+        "x_m": 0.15
       },
       {
         "nombre": "Tren de morro",
-        "masa": 0.11,
-        "x_m": -0.45
+        "masa": 0.08,
+        "x_m": -0.4
       }
     ],
     "carga_util": {
-      "nombre": "Bolas (2,5 kg)",
-      "masa": 2.5,
+      "nombre": "300 bolas de 10 g",
+      "masa": 3.0,
       "x_m": 0.08
     },
     "objetivo_cg_frac_mac": [
       0.25,
       0.3
-    ]
+    ],
+    "desglose_ala_kg": {
+      "foam XPS 33 kg/m3 con aligeramiento": 0.58,
+      "4 tubos 12/10": 0.215,
+      "2 vainas 16/14": 0.03,
+      "alma de contrachapado": 0.045,
+      "costillas": 0.05,
+      "película": 0.13,
+      "adhesivo": 0.02,
+      "varillas de fibra de vidrio": 0.08
+    }
   },
   "tren": {
-    "via_m": 0.6,
-    "holgura_helice_min_mm": 50,
-    "x_principales_m": 0.12,
-    "x_morro_m": -0.45,
-    "x_helice_m": 0.9,
-    "cabeceo_despegue_max_deg": 15,
-    "pata_principal_m": 0.28,
-    "pata_principal_guia_m": 0.18,
-    "pata_morro_guia_m": 0.2,
-    "radio_rueda_morro_m": 0.03,
-    "morro_bajo_fuselaje_m": 0.0475,
-    "radio_rueda_principal_m": 0.0425,
-    "ala_sobre_eje_botalon_m": 0.0,
-    "elevacion_motor_m": 0.0,
+    "via_m": 0.5,
+    "x_principales_m": 0.15,
+    "x_morro_m": -0.4,
     "x_plano_helice_m": 0.97,
-    "x_aleta_ventral_m": 0.8,
-    "_nota_decision": "DECIDIDO (docs/decisiones-de-diseno.md §3, opción A): pata_principal_m = 0,28 m (la guía: pata_principal_guia_m = 0,18 m, que deja +3 mm de holgura de hélice). Pata de morro resultante ≈ 0,25 m (la guía: 0,20 m). Sin aleta ventral.",
-    "_nota_geometria_suelo": "pata_principal_m: caída vertical de la pata hasta el eje de la rueda (si el doblez en L resta, la holgura baja). morro_bajo_fuselaje_m: lo que baja el fuselaje bajo el eje del botalón donde ancla la pata de morro (sección de 110 × 95 mm a x = -0,35 m). radio_rueda: ruedas de Ø85 mm (80-90 mm). ala_sobre_eje_botalon_m: altura del ala respecto al eje del botalón, + hacia arriba (0 en el modelo OpenVSP; la guía no lo fija). elevacion_motor_m: 0 = motor sobre el eje del botalón. x_plano_helice_m y x_aleta_ventral_m: ESTIMADOS, medir con el motor montado."
+    "eje_a_suelo_m": 0.3315,
+    "radio_rueda_principal_m": 0.0425,
+    "radio_rueda_morro_m": 0.03,
+    "alambre_principal_mm": 5,
+    "alambre_morro_mm": 4,
+    "cabeceo_despegue_max_deg": 5,
+    "_nota": "Tren principal: arco de alambre de acero (cuerda de piano) de 5 mm atornillado a la panza, no al ala. eje_a_suelo_m: altura del eje del botalón sobre el suelo con el tren sin flexar."
   },
   "mandos": {
-    "_nota": "Dimensiones de las superficies de mando (docs/construccion/9.2d-estabilidad-y-mandos.md). Hay 5 servos: 2 alerones, elevador, timón y tambor.",
+    "_nota": "Dimensiones (sin cambios en el rediseño) de las superficies de mando (docs/construccion/9.2d-estabilidad-y-mandos.md). Hay 5 servos: 2 alerones, elevador, timón y tambor.",
     "aleron": {
       "cuerda_rel": 0.25,
       "y_interior_m": 0.75,
@@ -206,5 +286,72 @@
       "x_raiz_borde_ataque_m": 0.42,
       "barrido_borde_ataque_deg": 28
     }
+  },
+  "larguero": {
+    "_nota": "DECISIÓN DEL PROPIETARIO: tubos ya comprados, 4 de 12x10x1000 y 1 de 16x14x1000 mm, sin ficha. Sin tiras de carbono. E y densidad: ficha de un tubo equivalente (Easy Composites 12x10: 64 GPa, 650 MPa a tracción, 53,6 g/m). La admisible de 400 MPa es SUPUESTA y prudente; cada tubo se comprueba antes de pegarlo con ensayo_tubo.",
+    "od_mm": 12,
+    "id_mm": 10,
+    "longitud_mm": 1000,
+    "cantidad": 4,
+    "modulo_e_gpa": 64,
+    "tension_admisible_mpa": 400,
+    "factor_carga_limite": 3.0,
+    "central": {
+      "semilongitud_m": 0.5,
+      "separacion_centros_mm": 20,
+      "x_cuerda_mm": 84,
+      "alma_mm": [
+        8,
+        8
+      ]
+    },
+    "exterior": {
+      "y_inicio_m": 0.32,
+      "y_fin_m": 1.32,
+      "x_cuerda_mm": 100
+    },
+    "vaina": {
+      "od_mm": 16,
+      "id_mm": 14,
+      "y_inicio_m": 0.32,
+      "y_fin_m": 0.5,
+      "separacion_costillas_m": 0.17
+    },
+    "varilla_interior": {
+      "material": "fibra de vidrio pultrusionada",
+      "diametro_mm": 9.5,
+      "modulo_e_gpa": 40,
+      "y_inicio_m": 0.4,
+      "y_fin_m": 0.7,
+      "_nota": "Varilla de 10 mm lijada hasta que entre en el tubo (≈ 9,5 mm)."
+    },
+    "foam_ei_nm2": 7.5,
+    "ensayo_tubo": {
+      "luz_m": 0.9,
+      "masa_kg": 12.5,
+      "_nota": "Tubo solo, apoyado en los extremos y con el peso colgado en el centro."
+    }
+  },
+  "resistencia_parasita": {
+    "_nota": "CD0 referido a 0,90 m². ESTIMACIÓN sin medir. fuselaje: tools/fuselaje.py. tren: alambre carenado con perfil de foam o balsa de 20 x 6 mm; sin carenar serían 0,0055. interferencias: con el ala encastrada y acuerdos lijados; antes 0,003.",
+    "ala_perfil": 0.0125,
+    "fuselaje": 0.0048,
+    "cola": 0.005,
+    "tren": 0.0027,
+    "interferencias_y_huecos": 0.0022
+  },
+  "tolva": {
+    "x_ini_m": -0.1,
+    "x_fin_m": 0.26,
+    "ancho_interior_m": 0.13,
+    "altura_m": 0.125,
+    "angulo_suelo_deg": 30,
+    "diametro_disco_m": 0.124,
+    "celdas": 6,
+    "diametro_celda_mm": 32,
+    "espesor_disco_mm": 28,
+    "empaquetado": 0.58,
+    "_nota": "Dentro del fuselaje. El disco va tumbado (eje vertical) bajo la tolva. Empaquetado y ángulo SUPUESTOS: probar en seco.",
+    "z_boca_m": 0.042
   }
 }

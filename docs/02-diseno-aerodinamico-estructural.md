@@ -68,7 +68,7 @@ Idea clave: el motor pesa mucho y está en la cola, así que la batería va en e
 
 ## 2.3 Materiales y piezas de corte
 
-La lista completa con precios, enlaces y sumatorio está en [`hardware/bom/materiales_dron.xlsx`](../hardware/bom/materiales_dron.xlsx) (hoja 'Lista de compra') y en [Materiales](materiales.md). Total base: **921,46 €**, sin envíos ni el acelerador Hailo. Supera los 700 € en unos **220 €**; ver la sección 7.
+La lista completa con precios, enlaces y sumatorio está en [`hardware/bom/materiales_dron.xlsx`](../hardware/bom/materiales_dron.xlsx) (hoja 'Lista de compra') y en [Materiales](materiales.md). Total base: **888,32 €** tras el [rediseño](rediseno-tubos.md) (antes, 921,46 €), sin envíos ni el acelerador Hailo. Supera los 700 € en unos **190 €**; ver la sección 7.
 
 > ⚠ **Nota del repositorio:** el informe original decía «861,46 €… unos 160 €» en esta frase (cifras de una versión anterior de la hoja); se corrigen a las de la hoja actual, que coinciden con el resumen y la sección 7 ([D1](discrepancias-y-pendientes.md)).
 

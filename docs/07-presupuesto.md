@@ -16,6 +16,8 @@ Ya tienes: motor BR4114 KV 400, hélice APC 18x5.5, emisora y transmisor, ESP32,
 | Resto (foam, películas, adhesivos, herramientas, GPS, pitot, cámara, BEC, cableado) | 375 €             |                                            |
 | **Total (sin acelerador Hailo)**                                                    | **921 €**         | Supera los 700 € en unos 220 €             |
 
+> ✅ **Presupuesto vigente tras el [rediseño](rediseno-tubos.md#7-cambios-en-la-compra): 888,32 €** (fase 1: 675,63 €). La tabla de arriba y la nota siguiente son las del diseño anterior.
+
 > ⚠ **Nota del repositorio:** el 50 % del total (462,95 €) son precios sin verificar y el total supera el presupuesto en **221,46 €**; solo la fase 1 cuesta 708,77 € ([C5, C6](discrepancias-y-pendientes.md)). Total y desglose reproducibles con `python3 tools/bom.py`.
 
 Para bajar de 700 € sin tocar el objetivo de autonomía: retrasar la cámara y el pitot hasta la fase 2 (unos 70 €), usar servos más ligeros en los alerones (estimado 30–40 €) y buscar tubos de carbono de 12 mm más baratos. Son estimaciones; hay que compararlas en tienda.

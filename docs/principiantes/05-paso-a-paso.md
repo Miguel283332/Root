@@ -41,13 +41,16 @@ CA, epoxi, tubos de carbono 12/10 mm, película termorretráctil, secador o pist
 4. **Cortar.** Hilo caliente, avance **continuo, sin pararse** (si te paras, el hilo funde un surco). Haz
    primero una prueba en un resto. Corta de **borde de salida a borde de ataque y vuelve** apoyando el hilo
    en las plantillas.
+> 🛑 **Para aquí.** El ala ha cambiado: sigue el [rediseño](../rediseno-tubos.md#1-ala-tres-paneles-y-ninguna-unión-en-el-centro)
+> (tres paneles, sin unión en el centro) en lugar de los pasos de larguero y unión de esta página. No la forres antes de la prueba de carga.
+
 5. **Canal del larguero.** Marca la línea del 25 % de cuerda (75 mm desde el borde de ataque) y haz un canal
    de **12 mm**. Puedes empujar un tubo de latón de 12 mm **caliente** por esa línea sin girarlo, o usar una
    fresa. **Pruébalo con el tubo de carbono** antes de pegar: debe entrar sin holgura.
 6. **Unir los bloques de cada semiala** con CA por el borde, apoyados sobre una **mesa plana**. Pon el tubo de
    12 mm en el canal de modo que **cruce la junta** (250 mm a cada lado) y pégalo con **epoxi**.
-7. **Unión central.** Une las dos semialas con el manguito de carbono de 16 mm (interior 14 mm, 150 mm de
-   largo) cubriendo las puntas de los dos tubos; epoxi y **24 h de curado** sin tocar.
+7. **Unión central.** Las semialas se unen en ángulo (**3° de diedro** cada una; la punta queda 79 mm más alta que la
+   raíz) con una pieza central angulada; epoxi y **24 h de curado** sin tocar.
 8. **Forrar.** Fija el borde de la película con cinta, calienta **a temperatura media** con el secador y alisa
    **del centro hacia fuera**. Si hay arrugas, vuelve a calentar; si se quema, bajaste demasiado el calor.
    Forra arriba y abajo.
@@ -72,7 +75,7 @@ plantilla en las dos puntas y el ala pesa ≤ 0,8 kg. **Errores típicos:** perf
 3. **Botalón:** corta **500 mm** del tubo de 16 mm, mételo en la cola y fíjalo con dos abrazaderas impresas
    y epoxi.
 4. **Cola:** pega el estabilizador horizontal (600 × 320 mm, foam de 5 mm) sobre el botalón, **horizontal**;
-   el vertical (250 × 600 mm) encima, **perpendicular**. Corta los timones y únelos con **cinta de bisagra**
+   el vertical (trapecio de 400 mm de alto, cuerda 460 → 290 mm) encima, **perpendicular**. Corta los timones y únelos con **cinta de bisagra**
    (que gire libre y sin holgura). **No se monta aleta ventral:** la de 100 × 100 mm no llegaba a
    proteger la hélice; la protección son unas patas más largas ([Decisiones de diseño](../decisiones-de-diseno.md)).
 5. **Motor:** soporte impreso en PETG atornillado al extremo del botalón; el BR4114 con sus cuatro tornillos.

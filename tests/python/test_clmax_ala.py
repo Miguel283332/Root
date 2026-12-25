@@ -1,14 +1,12 @@
-"""Línea sustentadora no lineal (tools/clmax_ala.py), con un polar 2D sintético (sin depender de NeuralFoil
-para los resultados, aunque el módulo lo importa)."""
+"""Línea sustentadora no lineal (tools/clmax_ala.py), con un polar 2D sintético. Solo necesita numpy."""
 import unittest
-
-import numpy as np
 
 import _ruta  # noqa: F401
 
 try:
+    import numpy as np
     import clmax_ala as ll
-except (SystemExit, ImportError):                      # falta neuralfoil
+except ImportError:                                    # sin numpy se omiten; el CI sí lo instala
     ll = None
 
 
@@ -24,7 +22,7 @@ def polar_con_perdida(cl_max=1.4, a_perdida=12.0):
     return al, cl
 
 
-@unittest.skipIf(ll is None, "falta neuralfoil")
+@unittest.skipIf(ll is None, "falta numpy (tools/requirements-analisis.txt)")
 class PruebasLineaSustentadora(unittest.TestCase):
     def test_pendiente_de_un_ala_de_ar_10(self):
         al, cl = polar_lineal()
