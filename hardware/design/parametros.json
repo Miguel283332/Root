@@ -213,16 +213,13 @@
     "modulo_e_gpa": 70,
     "tension_admisible_mpa": 500,
     "factor_carga_limite": 3.0,
-    "alternativas_mm": [
-      [
-        16,
-        14
-      ],
-      [
-        20,
-        18
-      ]
-    ],
-    "_nota": "Tubo de la línea 4 de la lista de compra. E, admisible y factor de carga son SUPUESTOS (tubo enrollado comercial sin ficha): confirmar con el fabricante y con la prueba de carga. Con 12/10 NO cumple: pendiente S13."
+    "_nota": "Tubo Ø12/10: DECISIÓN del propietario, no cambiar el diámetro. E, admisible y factor de carga son SUPUESTOS (sin ficha). El tubo solo no cumple: pendiente S13, se resuelve reforzando, no cambiando el tubo.",
+    "platabanda_propuesta": {
+      "ancho_mm": 10,
+      "espesor_mm": 1,
+      "separacion_centros_mm": 30,
+      "modulo_e_gpa": 120,
+      "_nota": "PROPUESTA sin aprobar: tira de carbono pultrusionado pegada arriba y otra abajo del ala, sobre el larguero. Módulo supuesto."
+    }
   }
 }

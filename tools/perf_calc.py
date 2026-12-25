@@ -502,22 +502,36 @@ def flecha_punta_m(momento_raiz: float, semienvergadura_m: float, e_gpa: float, 
     return momento_raiz * semienvergadura_m ** 2 / (4 * e_gpa * 1e9 * tubo_inercia_mm4(od_mm, id_mm) * 1e-12)
 
 
+def seccion_reforzada(momento_nm: float, semienvergadura_m: float, l: dict) -> tuple[float, float, float]:
+    """Tubo más una tira de carbono arriba y otra abajo (sección compuesta, unión perfecta al foam).
+
+    Devuelve (tensión en la tira [MPa], tensión en el tubo [MPa], flecha de punta [m]).
+    """
+    b = l["platabanda_propuesta"]
+    e_t, e_b, h = l["modulo_e_gpa"] * 1e3, b["modulo_e_gpa"] * 1e3, b["separacion_centros_mm"]   # MPa, mm
+    ei = e_t * tubo_inercia_mm4(l["od_mm"], l["id_mm"]) + e_b * 2 * b["ancho_mm"] * b["espesor_mm"] * (h / 2) ** 2
+    k = momento_nm * 1000 / ei                                                                   # curvatura [1/mm]
+    return (k * e_b * (h + b["espesor_mm"]) / 2, k * e_t * l["od_mm"] / 2,
+            momento_nm * 1000 * (semienvergadura_m * 1000) ** 2 / (4 * ei) / 1000)
+
+
 def tabla_estructura(d: dict) -> str:
     a, l = d["ala"], d["larguero"]
+    b, od, di, adm = l["platabanda_propuesta"], l["od_mm"], l["id_mm"], l["tension_admisible_mpa"]
     m = masas_y_cg(d["masas_kg"]["componentes"], d["masas_kg"]["carga_util"])[0]
     m_ala = next(c["masa"] for c in d["masas_kg"]["componentes"] if c["nombre"] == "Ala")
-    b, n = a["envergadura_m"], l["factor_carga_limite"]
-    m1, mn = (momento_raiz_nm(m, m_ala, b, k) for k in (1, n))
-    s = [f"Momento flector en la raíz: {m1:.1f} N·m a 1 g; {mn:.0f} N·m a {n:g} g ({m:.2f} kg)",
-         f"Admisible supuesto del tubo: {l['tension_admisible_mpa']} MPa; E = {l['modulo_e_gpa']} GPa (sin ficha del fabricante)",
-         f"Tubo   | tensión 1 g | tensión {n:g} g | reserva | flecha de punta 1 g"]
-    for od, di in [(l["od_mm"], l["id_mm"])] + [tuple(x) for x in l["alternativas_mm"]]:
-        sn = tension_tubo_mpa(mn, od, di)
-        r = l["tension_admisible_mpa"] / sn
-        s.append(f"{od:g}/{di:g}  | {tension_tubo_mpa(m1, od, di):6.0f} MPa  | {sn:6.0f} MPa  | {r:5.2f}   | "
-                 f"{flecha_punta_m(m1, b / 2, l['modulo_e_gpa'], od, di) * 1000:4.0f} mm   {'OK' if r >= 1.5 else 'INSUFICIENTE'}")
-    s.append("Reserva = admisible / tensión; se pide >= 1,5. Un solo tubo por sección: los dos de cada semiala van uno tras otro.")
-    return "\n".join(s)
+    env, n = a["envergadura_m"], l["factor_carga_limite"]
+    m1, mn = (momento_raiz_nm(m, m_ala, env, k) for k in (1, n))
+    solo = tension_tubo_mpa(mn, od, di)
+    tira, tubo, _ = seccion_reforzada(mn, env / 2, l)
+    veredicto = lambda t: f"reserva {adm / t:.2f} {'OK' if adm / t >= 1.5 else 'INSUFICIENTE'}"   # noqa: E731
+    return "\n".join([
+        f"Momento flector en la raíz: {m1:.1f} N·m a 1 g; {mn:.0f} N·m a {n:g} g ({m:.2f} kg)",
+        f"Tubo Ø{od}/{di} solo:  {solo:.0f} MPa a {n:g} g, {veredicto(solo)}; "
+        f"flecha a 1 g {flecha_punta_m(m1, env / 2, l['modulo_e_gpa'], od, di) * 1000:.0f} mm",
+        f"Mismo tubo + tiras de carbono {b['ancho_mm']}x{b['espesor_mm']} mm arriba y abajo: tira {tira:.0f} MPa, tubo {tubo:.0f} MPa a {n:g} g, "
+        f"{veredicto(tira)}; flecha a 1 g {seccion_reforzada(m1, env / 2, l)[2] * 1000:.0f} mm",
+        f"Reserva = {adm} MPa supuestos / tensión; se pide >= 1,5. No incluye la unión central, los empalmes, el pandeo ni la cola de las tiras."])
 
 
 def corriente_a(p_w: float, v: float) -> float:

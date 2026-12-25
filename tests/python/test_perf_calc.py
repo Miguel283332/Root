@@ -1,5 +1,6 @@
 """Las calculadoras deben reproducir las tablas del informe técnico v3 (tolerancia: modelo ±25 %,
 aquí exigimos acuerdo con las cifras redondeadas del informe, <= 5 %)."""
+import json
 import math
 import unittest
 
@@ -338,7 +339,17 @@ class PruebasPrestaciones(unittest.TestCase):
         m3 = pc.momento_raiz_nm(7.12, 0.8, 3.0, 3)
         self.assertAlmostEqual(m3 / 3, 6.32 * 9.81 * 3.0 / 8, places=6)       # wb²/8 de toda la vida
         self.assertGreater(pc.tension_tubo_mpa(m3, 12, 10), l["tension_admisible_mpa"])
-        self.assertGreater(l["tension_admisible_mpa"] / pc.tension_tubo_mpa(m3, 20, 18), 1.5)
+        self.assertEqual((l["od_mm"], l["id_mm"]), (12, 10))                    # decisión del propietario
+        tira, tubo, flecha = pc.seccion_reforzada(m3, 1.5, l)                   # mismo tubo + tiras de carbono
+        self.assertGreater(l["tension_admisible_mpa"] / max(tira, tubo), 1.5)
+        self.assertLess(flecha / 3, 0.03)
+
+    def test_seccion_reforzada_sin_tiras_es_el_tubo(self):
+        l = json.loads(json.dumps(D["larguero"]))
+        l["platabanda_propuesta"]["ancho_mm"] = 0
+        _, tubo, flecha = pc.seccion_reforzada(23.0, 1.5, l)
+        self.assertAlmostEqual(tubo, pc.tension_tubo_mpa(23.0, 12, 10), places=6)
+        self.assertAlmostEqual(flecha, pc.flecha_punta_m(23.0, 1.5, 70, 12, 10), places=6)
 
     def test_flecha_de_mensula(self):
         # q = 10 N/m, L = 1 m, tubo macizo de 20 mm, E = 70 GPa: qL⁴/8EI

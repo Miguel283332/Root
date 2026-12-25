@@ -10,7 +10,7 @@ Este repositorio reúne **la documentación** (informe técnico, materiales, pro
 compañero y firmware del vuelo manual).
 
 > **Estado (diciembre de 2026): fase de diseño.** Aerodinámica, geometría y mandos definidos; software probado en simulador.
-> **Bloqueado por la estructura del ala** ([S13](docs/discrepancias-y-pendientes.md)): no compres los tubos del larguero todavía.
+> **Bloqueado por la estructura del ala** ([S13](docs/discrepancias-y-pendientes.md)): los tubos Ø12/10 se mantienen y falta decidir su refuerzo.
 > Tareas en [issues](https://github.com/Miguel283332/Root/issues) e [hitos](https://github.com/Miguel283332/Root/milestones);
 > medidas vigentes en la [hoja de diseño](docs/diseno-final.md); normas de trabajo en [gestión](docs/gestion.md).
 
@@ -62,7 +62,7 @@ Lo que se ha comprobado de verdad y lo que no:
 |---|---|---|
 | Calculadoras (`perf_calc.py`) | Reproducen las tablas del informe (empuje, potencia, autonomía, pérdida, CG) con ≤ 5 % de error | — |
 | Aerodinámica (`clmax_ala.py`, XFoil) | CLmax 2D 1,40 con XFoil real; CLmax del ala ≈ 1,33, reproducible con los datos del repositorio | Estabilidad del avión completo en XFLR5 |
-| Estructura del ala | Cálculo de flexión: **el larguero actual no cumple** (S13) | Ficha del tubo, unión central, prueba de carga |
+| Estructura del ala | Cálculo de flexión: **el tubo solo no cumple; con tiras de carbono sí** (S13) | Ficha del tubo, unión central, prueba de carga |
 | Presupuesto (`bom.py`) | Total 921,46 € = hoja Excel; categorías y fases suman | Precios y enlaces (se importan tal cual; el 50 % son estimaciones) |
 | Parámetros `.parm` | Todos existen en ArduPlane 4.7.2 y respetan su rango | Que sean buenos valores para el avión real |
 | Script Lua `seed_dropper.lua` | 36 pruebas de lógica + 24 con API simulada + **vuelo completo en SITL 4.7.2**: despegue, misión, lote de 10 bolas, 10 carreras del servo, bloqueo en tierra y por velocidad | Hardware real; el simulador vuela otro avión |
