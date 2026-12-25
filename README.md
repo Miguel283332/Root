@@ -9,6 +9,11 @@ Este repositorio reúne **la documentación** (informe técnico, materiales, pro
 **la base del código** (configuración de ArduPilot, script de suelta de semillas, simulación, ordenador
 compañero y firmware del vuelo manual).
 
+> **Estado (diciembre de 2026): fase de diseño.** Aerodinámica, geometría y mandos definidos; software probado en simulador.
+> **Bloqueado por la estructura del ala** ([S13](docs/discrepancias-y-pendientes.md)): no compres los tubos del larguero todavía.
+> Tareas en [issues](https://github.com/Miguel283332/Root/issues) e [hitos](https://github.com/Miguel283332/Root/milestones);
+> medidas vigentes en la [hoja de diseño](docs/diseno-final.md); normas de trabajo en [gestión](docs/gestion.md).
+
 ## Empezar
 
 ```bash
@@ -35,8 +40,10 @@ Las pruebas Lua necesitan un intérprete (`apt install lua5.4`); sin él se omit
 | [`ardupilot/`](ardupilot/) | Parámetros `.parm`, script Lua `seed_dropper.lua` (suelta con interlock), misión de ejemplo, lanzador SITL |
 | [`companion/`](companion/README.md) | Paquete Python de la Raspberry Pi 5: telemetría MAVLink y petición de suelta |
 | [`firmware/esp32_fase1/`](firmware/esp32_fase1/README.md) | Vuelo manual (emisora → ESP32 → PCA9685) con failsafe, armado y límite de gas |
-| [`tools/`](tools/) | `perf_calc.py` (prestaciones, masas y dimensionado eléctrico), `bom.py` (presupuesto), `check_params.py` (validación de `.parm`) |
+| [`tools/`](tools/) | `perf_calc.py` (prestaciones, masas, estabilidad, estructura y eléctrico), `clmax_ala.py`, `vlm_ala.py` y `polar_2d.py` (aerodinámica; `requirements-analisis.txt`), `openvsp/` (modelo 3D), `plantilla_perfil.py`, `bom.py` (presupuesto), `check_params.py` (validación de `.parm`) |
 | [`tests/`](tests/) | Python, Lua, C++ y la prueba de extremo a extremo en SITL |
+| [`files/`](files/) | Proyecto de XFLR5 del ala (`clarky.xfl`) |
+| [`doc_ant/`](doc_ant/) | Originales entregados (informe v3 y Excel v3). Solo archivo: no se editan |
 | [`cmake/`](cmake/) | Descarga y orquestación de ArduPilot, versión fijada |
 
 ## Dos fases
@@ -54,6 +61,8 @@ Lo que se ha comprobado de verdad y lo que no:
 | Pieza | Comprobado | **No** comprobado |
 |---|---|---|
 | Calculadoras (`perf_calc.py`) | Reproducen las tablas del informe (empuje, potencia, autonomía, pérdida, CG) con ≤ 5 % de error | — |
+| Aerodinámica (`clmax_ala.py`, XFoil) | CLmax 2D 1,40 con XFoil real; CLmax del ala ≈ 1,33, reproducible con los datos del repositorio | Estabilidad del avión completo en XFLR5 |
+| Estructura del ala | Cálculo de flexión: **el larguero actual no cumple** (S13) | Ficha del tubo, unión central, prueba de carga |
 | Presupuesto (`bom.py`) | Total 921,46 € = hoja Excel; categorías y fases suman | Precios y enlaces (se importan tal cual; el 50 % son estimaciones) |
 | Parámetros `.parm` | Todos existen en ArduPlane 4.7.2 y respetan su rango | Que sean buenos valores para el avión real |
 | Script Lua `seed_dropper.lua` | 36 pruebas de lógica + 24 con API simulada + **vuelo completo en SITL 4.7.2**: despegue, misión, lote de 10 bolas, 10 carreras del servo, bloqueo en tierra y por velocidad | Hardware real; el simulador vuela otro avión |

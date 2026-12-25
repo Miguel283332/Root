@@ -1,6 +1,9 @@
-# Hoja de diseño final (línea base)
+# Hoja de diseño (línea base)
 
-Resume **el diseño cerrado** del dron reforestador: dimensiones, decisiones y cifras. Es una **línea base de primera
+> 🛑 **El diseño no está cerrado: falta la estructura del ala.** El larguero Ø12/10 no aguanta la flexión y la unión central
+> no está calculada ([S13](discrepancias-y-pendientes.md)). La aerodinámica, la geometría y los mandos sí están definidos.
+
+Resume **la línea base** del dron reforestador: dimensiones, decisiones y cifras. Es una **línea base de primera
 aproximación**: lo no medido ni validado está marcado. Cada fila apunta al documento donde está el detalle y la
 justificación. Las cifras se reproducen con `python3 tools/perf_calc.py` y salen de
 [`hardware/design/parametros.json`](../hardware/design/parametros.json); el modelo está en
@@ -19,7 +22,7 @@ bajo el CG. Fase 1: vuelo manual (ESP32). Fase 2: ArduPilot + Raspberry Pi 5.
 | Barrido / torsión | 0° / 0° | [9.2c](construccion/9.2c-modelo-openvsp.md) |
 | **Incidencia** | **4° constante** (nivela el fuselaje a ≈ 48 km/h) | [Decisiones §2](decisiones-de-diseno.md), [9.2d](construccion/9.2d-estabilidad-y-mandos.md) |
 | **Diedro** | **3° por semiala** (6° en total); punta 79 mm sobre la raíz | [Decisiones §5](decisiones-de-diseno.md#5-diedro-del-ala-decidido-3-por-semiala) |
-| Construcción | 4 piezas de 750 mm, larguero de carbono Ø12 mm al 25 % de cuerda, **unión central angulada a 6°**: pieza impresa en PETG de ≈ 150 mm y caras de raíz cortadas a 3° (≈ 30–50 g, sin imprimir) | [9.3](construccion/9.3-ala.md), S10 |
+| Construcción | 4 piezas de 750 mm, larguero de carbono al 25 % de cuerda (**Ø12/10 insuficiente, propuesto Ø20/18: S13**), **unión central angulada a 6°**: pieza impresa en PETG de ≈ 150 mm y caras de raíz cortadas a 3° (≈ 30–50 g, sin imprimir) | [9.3](construccion/9.3-ala.md), S10 |
 | **Alerones** | 25 % de cuerda, 75 × 670 mm cada uno, de y = 0,75 a 1,42 m; 20° arriba / 12° abajo | [9.2d](construccion/9.2d-estabilidad-y-mandos.md) |
 | Flaps | No lleva | S3 |
 | CLmax (ala) / pérdida | **≈ 1,33** (línea sustentadora con el polar de XFoil 6.99 real: CLmax 2D 1,40; requisito ≥ 1,2) / ≈ 34,6 km/h a 6,9 kg | [9.2b](construccion/9.2b-resultados-ala-vlm.md) |
@@ -70,6 +73,7 @@ Las patas de 280 mm cuestan entre 1,4 y 6,6 min de autonomía según el canto fr
 
 ## Lo que queda abierto (no se puede cerrar sin medir o construir)
 
+0. **Cerrar la estructura del ala (S13)**: diámetro del larguero, unión central y prueba de carga. Bloquea la compra y el corte.
 1. **Confirmar en XFLR5**: VLM del ala y análisis de estabilidad del avión completo (el CLmax 2D y α₀ ya están validados con XFoil real) ([9.2b](construccion/9.2b-resultados-ala-vlm.md), [9.2d](construccion/9.2d-estabilidad-y-mandos.md)).
 2. **Imprimir y pesar** la unión central del ala (S10) y la carena del cono de cola (S11): sus masas son estimaciones y no están en la tabla 2.2.
 3. **Medir con el avión montado**: altura del ala sobre el botalón, caída de la pata doblada en L, plano de la hélice, masa real y CG (S12, S8).

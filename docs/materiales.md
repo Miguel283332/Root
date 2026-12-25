@@ -47,7 +47,7 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 | 2 | Plancha foam 100 x 70 cm, 9,7 mm (fuselaje) | Laterales, base y tapa del fuselaje (caja de 900 mm) | 6 | 8,00 € | 48,00 € | 1 | estimado | [enlace](https://www.amazon.es/Plancha-interior-cart%C3%B3n-diferentes-grosores/dp/B08N1KHLRS) |
 | 3 | Plancha foam 100 x 70 cm, 5 mm (empenaje) | Empenaje horizontal 600 x 320 mm y vertical 250 x 600 mm | 1 | 8,00 € | 8,00 € | 1 | estimado | [enlace](https://www.amazon.es/Plancha-interior-cart%C3%B3n-diferentes-grosores/dp/B08N1KHLRS) |
 | 4 | Tubo de carbono mate 12 x 10 x 1000 mm | Larguero: 4 tubos (2 por semiala, cada uno cruza la junta) | 4 | 27,99 € | 111,96 € | 1 | verificado | [enlace](https://www.amazon.es/Tubo-Fibra-Carbono-Matte-1000mm/dp/B08C7ZD63T) |
-| 5 | Tubo de carbono mate 16 x 14 x 1000 mm | Botalón (500 mm) y 2 manguitos de 150 mm para la unión central | 1 | 31,95 € | 31,95 € | 1 | estimado | [enlace](https://www.amazon.es/Tubo-Fibra-Carbono-Matte-1000mm/dp/B08C8198Y6) |
+| 5 | Tubo de carbono mate 16 x 14 x 1000 mm | Botalón de la cola (500 mm) | 1 | 31,95 € | 31,95 € | 1 | estimado | [enlace](https://www.amazon.es/Tubo-Fibra-Carbono-Matte-1000mm/dp/B08C8198Y6) |
 | 6 | Película termoretráctil Hensons, 2 m x 0,62 m | Acabado del ala, fuselaje y empenaje (unos 3 m² en total) | 2 | 15,00 € | 30,00 € | 1 | estimado | [enlace](https://www.amazon.es/Pel%C3%ADcula-cobertura-pel%C3%ADcula-cubierta-termorretr%C3%A1ctil/dp/B0DHGY868S) |
 | 7 | Filamento PETG 1,75 mm, 1 kg (GEEETECH) | Tolva, tambor, soportes de servo y motor, bujes | 1 | 15,19 € | 15,19 € | 1 | verificado | [enlace](https://www.amazon.es/GEEETECH-Filamento-Impresora-Precisi%C3%B3n-Dimensional/dp/B08C2FXGZ1) |
 | 8 | Cianoacrilato 50 g + acelerante 200 ml | Uniones rápidas de foam y carbono | 1 | 16,50 € | 16,50 € | 1 | verificado | [enlace](https://www.leroymerlin.es/productos/pegamento-cianoacrilato-50-gr-con-acelerante-200ml-especial-materiales-porosos-multiusos-plasticos-maderas-porcelana-86300736.html) |
@@ -55,7 +55,7 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 | 10 | Cinta de bisagra y cinta adhesiva | Bisagras de alerones, profundidad y timón | 1 | 8,00 € | 8,00 € | 1 | estimado | — |
 | 28 | Kit tren de aterrizaje triciclo (BESSTUUP, aluminio y plástico) | Prototipo del tren: morro + 2 principales (ruedas de 55 mm) | 1 | 30,00 € | 30,00 € | 1 | estimado | [enlace](https://www.amazon.es/BESSTUUP-Upgrade-Accesorios-Triciclo-aterrizaje/dp/B0BY7WBBP8) |
 | 29 | Ruedas 80–90 mm (2 principales) y 60 mm (1 de morro) | Ruedas para hierba o pista de tierra | 3 | 6,00 € | 18,00 € | 1 | estimado | — |
-| 30 | Perfil de aluminio 4 mm, 1 m | Patas del tren (2 principales de 180 mm y 1 de morro de 200 mm) | 1 | 12,00 € | 12,00 € | 1 | estimado | — |
+| 30 | Perfil de aluminio 4 mm, 1 m | Patas del tren (2 principales de 280 mm y 1 de morro de 254 mm; 814 mm en total) | 1 | 12,00 € | 12,00 € | 1 | estimado | — |
 
 #### Herramientas
 
@@ -121,11 +121,11 @@ cmake --build build/dev -t docs-bom   # regenera las tablas de este documento
 |---|---|---|---|
 | Foam XPS 40 mm, plancha ~1200–1250 × 600 | 750 × 300 × 40 (2 piezas por semiala) | 4 planchas (2 de reserva) | Semialas del ala. Cada plancha da 2 piezas de 750 × 300 |
 | Foam 10 mm, plancha 1200 × 600 (≈ 9,7 mm en la lista) | Laterales 900 × 120; base y tapa 900 × 150; cuadernas 150 × 120 (×3) | 6 planchas | Fuselaje (caja de 900 mm) |
-| Foam 5 mm, plancha 1200 × 600 | Horizontal 600 × 320; vertical 250 × 600 | 1 plancha | Empenaje |
-| Tubo carbono 12/10 mm | 1000 | 4 | Larguero: 2 por semiala, cada uno cruza la junta entre piezas (250 mm en cada una) |
-| Tubo carbono 16/14 mm | Botalón 500; manguitos 150 (×2) | 1 tubo de 1000 | Botalón de la cola y manguito de unión central |
+| Foam 5 mm, plancha 1200 × 600 | Horizontal 600 × 320; vertical en trapecio (400 de alto, cuerda 460 → 290) | 1 plancha | Empenaje |
+| Tubo carbono 12/10 mm (**no comprar: [S13](discrepancias-y-pendientes.md)**) | 1000 | 4 | Larguero: 2 por semiala, cada uno cruza la junta entre piezas (250 mm en cada una) |
+| Tubo carbono 16/14 mm | Botalón 500 | 1 tubo de 1000 | Botalón de la cola (el manguito recto se descartó por el diedro) |
 | PETG impreso | Tolva 300 × 200 × 100 (2 piezas); tambor Ø180 con 6 celdas de 50 mm | 1 juego | Tolva, tambor, soporte del motor, bujes, soportes del tren |
-| Perfil de aluminio 4 mm | Patas principales 180 mm (×2), pata de morro 200 mm | 1 m | Tren de aterrizaje (informe 2.4 / 9.4b) |
+| Perfil de aluminio 4 mm | Patas principales 280 mm (×2), pata de morro ≈ 254 mm | 1 m | Tren de aterrizaje (informe 2.4 / 9.4b) |
 
 Los cortes del foam salen de las plantillas a escala 1:1 que se exportan en [9.2](construccion/9.2-diseno-xflr5-openvsp.md).
 Sobra material en las planchas: guárdalo para repetir piezas si fallan.

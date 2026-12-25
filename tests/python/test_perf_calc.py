@@ -332,8 +332,21 @@ class PruebasPrestaciones(unittest.TestCase):
                                0.0525, delta=0.003)
         self.assertAlmostEqual(mn["timon"]["cuerda_rel_bisagra"] + mn["timon"]["area_rel_vertical"], 1.0)
 
+    def test_larguero_actual_no_aguanta(self):
+        """Documenta el pendiente S13. Si se cambia el tubo en parametros.json, este test debe actualizarse."""
+        l = D["larguero"]
+        m3 = pc.momento_raiz_nm(7.12, 0.8, 3.0, 3)
+        self.assertAlmostEqual(m3 / 3, 6.32 * 9.81 * 3.0 / 8, places=6)       # wb²/8 de toda la vida
+        self.assertGreater(pc.tension_tubo_mpa(m3, 12, 10), l["tension_admisible_mpa"])
+        self.assertGreater(l["tension_admisible_mpa"] / pc.tension_tubo_mpa(m3, 20, 18), 1.5)
+
+    def test_flecha_de_mensula(self):
+        # q = 10 N/m, L = 1 m, tubo macizo de 20 mm, E = 70 GPa: qL⁴/8EI
+        i = math.pi * 20 ** 4 / 64 * 1e-12
+        self.assertAlmostEqual(pc.flecha_punta_m(5.0, 1.0, 70, 20, 0), 10 / (8 * 70e9 * i), places=9)
+
     def test_tablas_se_generan(self):
-        for f in (pc.tabla_empuje, pc.tabla_crucero, pc.tabla_masas, pc.tabla_electrico, pc.tabla_diseno, pc.tabla_estabilidad):
+        for f in (pc.tabla_empuje, pc.tabla_crucero, pc.tabla_masas, pc.tabla_electrico, pc.tabla_diseno, pc.tabla_estabilidad, pc.tabla_estructura):
             self.assertIn("\n", f(D))
 
 

@@ -10,6 +10,7 @@ Los datos salen de hardware/design/parametros.json. Son modelos de primera aprox
     python3 tools/perf_calc.py masas      # 1.4/2.2  MTOW y centro de gravedad (y con la batería real)
     python3 tools/perf_calc.py diseno     # cola (volúmenes con la geometría del modelo, V equivalente), diedro, incidencia del ala, golpe de hélice
     python3 tools/perf_calc.py estabilidad  # punto neutro, margen estático, equilibrado, elevador, alerones y timón
+    python3 tools/perf_calc.py estructura # flexión del larguero: tensión y flecha a 1 g y a la carga límite
     python3 tools/perf_calc.py electrico  # corriente, margen del ESC, fusible y tasa C de la batería
     python3 tools/perf_calc.py suelta 30 12.5   # adelanto de suelta (altura m, velocidad m/s)
 """
@@ -479,6 +480,46 @@ def tabla_estabilidad(d: dict) -> str:
 
 
 # ---------------------------------------------------------------- eléctrico
+def tubo_inercia_mm4(od_mm: float, id_mm: float) -> float:
+    return math.pi * (od_mm ** 4 - id_mm ** 4) / 64
+
+
+def momento_raiz_nm(masa_kg: float, masa_ala_kg: float, envergadura_m: float, n: float, g: float = 9.81) -> float:
+    """Momento flector en la raíz con carga uniforme en la envergadura y factor de carga n.
+
+    El peso del ala viaja con ella y la alivia: solo cuenta (masa total - masa del ala).
+    """
+    q = n * (masa_kg - masa_ala_kg) * g / envergadura_m
+    return q * (envergadura_m / 2) ** 2 / 2
+
+
+def tension_tubo_mpa(momento_nm: float, od_mm: float, id_mm: float) -> float:
+    return momento_nm * 1000 * (od_mm / 2) / tubo_inercia_mm4(od_mm, id_mm)
+
+
+def flecha_punta_m(momento_raiz: float, semienvergadura_m: float, e_gpa: float, od_mm: float, id_mm: float) -> float:
+    """Flecha de una ménsula con carga uniforme: q·L⁴/(8EI), escrita con M = q·L²/2 (despreciando el foam)."""
+    return momento_raiz * semienvergadura_m ** 2 / (4 * e_gpa * 1e9 * tubo_inercia_mm4(od_mm, id_mm) * 1e-12)
+
+
+def tabla_estructura(d: dict) -> str:
+    a, l = d["ala"], d["larguero"]
+    m = masas_y_cg(d["masas_kg"]["componentes"], d["masas_kg"]["carga_util"])[0]
+    m_ala = next(c["masa"] for c in d["masas_kg"]["componentes"] if c["nombre"] == "Ala")
+    b, n = a["envergadura_m"], l["factor_carga_limite"]
+    m1, mn = (momento_raiz_nm(m, m_ala, b, k) for k in (1, n))
+    s = [f"Momento flector en la raíz: {m1:.1f} N·m a 1 g; {mn:.0f} N·m a {n:g} g ({m:.2f} kg)",
+         f"Admisible supuesto del tubo: {l['tension_admisible_mpa']} MPa; E = {l['modulo_e_gpa']} GPa (sin ficha del fabricante)",
+         f"Tubo   | tensión 1 g | tensión {n:g} g | reserva | flecha de punta 1 g"]
+    for od, di in [(l["od_mm"], l["id_mm"])] + [tuple(x) for x in l["alternativas_mm"]]:
+        sn = tension_tubo_mpa(mn, od, di)
+        r = l["tension_admisible_mpa"] / sn
+        s.append(f"{od:g}/{di:g}  | {tension_tubo_mpa(m1, od, di):6.0f} MPa  | {sn:6.0f} MPa  | {r:5.2f}   | "
+                 f"{flecha_punta_m(m1, b / 2, l['modulo_e_gpa'], od, di) * 1000:4.0f} mm   {'OK' if r >= 1.5 else 'INSUFICIENTE'}")
+    s.append("Reserva = admisible / tensión; se pide >= 1,5. Un solo tubo por sección: los dos de cada semiala van uno tras otro.")
+    return "\n".join(s)
+
+
 def corriente_a(p_w: float, v: float) -> float:
     return p_w / v
 
@@ -594,7 +635,7 @@ def main(argv=None) -> int:
               f"adelanto {x:.1f} m (sin viento)")
         return 0
     tablas = {"empuje": tabla_empuje, "crucero": tabla_crucero, "masas": tabla_masas, "electrico": tabla_electrico,
-              "diseno": tabla_diseno, "estabilidad": tabla_estabilidad}
+              "diseno": tabla_diseno, "estabilidad": tabla_estabilidad, "estructura": tabla_estructura}
     if cmd == "todo":
         for n, f in tablas.items():
             print(f"=== {n} ===\n{f(d)}\n")

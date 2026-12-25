@@ -206,5 +206,23 @@
       "x_raiz_borde_ataque_m": 0.42,
       "barrido_borde_ataque_deg": 28
     }
+  },
+  "larguero": {
+    "od_mm": 12,
+    "id_mm": 10,
+    "modulo_e_gpa": 70,
+    "tension_admisible_mpa": 500,
+    "factor_carga_limite": 3.0,
+    "alternativas_mm": [
+      [
+        16,
+        14
+      ],
+      [
+        20,
+        18
+      ]
+    ],
+    "_nota": "Tubo de la línea 4 de la lista de compra. E, admisible y factor de carga son SUPUESTOS (tubo enrollado comercial sin ficha): confirmar con el fabricante y con la prueba de carga. Con 12/10 NO cumple: pendiente S13."
   }
 }
