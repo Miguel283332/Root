@@ -10,6 +10,7 @@ Los datos salen de hardware/design/parametros.json. Son modelos de primera aprox
     python3 tools/perf_calc.py masas      # 1.4/2.2  MTOW y centro de gravedad (y con la batería real)
     python3 tools/perf_calc.py diseno     # cola (volúmenes con la geometría del modelo, V equivalente), diedro, incidencia del ala, golpe de hélice
     python3 tools/perf_calc.py estabilidad  # punto neutro, margen estático, equilibrado, elevador, alerones y timón
+    python3 tools/perf_calc.py estructura # flexión del larguero: tensión y flecha a 1 g y a la carga límite
     python3 tools/perf_calc.py electrico  # corriente, margen del ESC, fusible y tasa C de la batería
     python3 tools/perf_calc.py suelta 30 12.5   # adelanto de suelta (altura m, velocidad m/s)
 """
@@ -479,6 +480,60 @@ def tabla_estabilidad(d: dict) -> str:
 
 
 # ---------------------------------------------------------------- eléctrico
+def tubo_inercia_mm4(od_mm: float, id_mm: float) -> float:
+    return math.pi * (od_mm ** 4 - id_mm ** 4) / 64
+
+
+def momento_raiz_nm(masa_kg: float, masa_ala_kg: float, envergadura_m: float, n: float, g: float = 9.81) -> float:
+    """Momento flector en la raíz con carga uniforme en la envergadura y factor de carga n.
+
+    El peso del ala viaja con ella y la alivia: solo cuenta (masa total - masa del ala).
+    """
+    q = n * (masa_kg - masa_ala_kg) * g / envergadura_m
+    return q * (envergadura_m / 2) ** 2 / 2
+
+
+def tension_tubo_mpa(momento_nm: float, od_mm: float, id_mm: float) -> float:
+    return momento_nm * 1000 * (od_mm / 2) / tubo_inercia_mm4(od_mm, id_mm)
+
+
+def flecha_punta_m(momento_raiz: float, semienvergadura_m: float, e_gpa: float, od_mm: float, id_mm: float) -> float:
+    """Flecha de una ménsula con carga uniforme: q·L⁴/(8EI), escrita con M = q·L²/2 (despreciando el foam)."""
+    return momento_raiz * semienvergadura_m ** 2 / (4 * e_gpa * 1e9 * tubo_inercia_mm4(od_mm, id_mm) * 1e-12)
+
+
+def seccion_reforzada(momento_nm: float, semienvergadura_m: float, l: dict) -> tuple[float, float, float]:
+    """Tubo más una tira de carbono arriba y otra abajo (sección compuesta, unión perfecta al foam).
+
+    Devuelve (tensión en la tira [MPa], tensión en el tubo [MPa], flecha de punta [m]).
+    """
+    b = l["platabanda_propuesta"]
+    e_t, e_b, h = l["modulo_e_gpa"] * 1e3, b["modulo_e_gpa"] * 1e3, b["separacion_centros_mm"]   # MPa, mm
+    ei = e_t * tubo_inercia_mm4(l["od_mm"], l["id_mm"]) + e_b * 2 * b["ancho_mm"] * b["espesor_mm"] * (h / 2) ** 2
+    k = momento_nm * 1000 / ei                                                                   # curvatura [1/mm]
+    return (k * e_b * (h + b["espesor_mm"]) / 2, k * e_t * l["od_mm"] / 2,
+            momento_nm * 1000 * (semienvergadura_m * 1000) ** 2 / (4 * ei) / 1000)
+
+
+def tabla_estructura(d: dict) -> str:
+    a, l = d["ala"], d["larguero"]
+    b, od, di, adm = l["platabanda_propuesta"], l["od_mm"], l["id_mm"], l["tension_admisible_mpa"]
+    m = masas_y_cg(d["masas_kg"]["componentes"], d["masas_kg"]["carga_util"])[0]
+    m_ala = next(c["masa"] for c in d["masas_kg"]["componentes"] if c["nombre"] == "Ala")
+    env, n = a["envergadura_m"], l["factor_carga_limite"]
+    m1, mn = (momento_raiz_nm(m, m_ala, env, k) for k in (1, n))
+    solo = tension_tubo_mpa(mn, od, di)
+    tira, tubo, _ = seccion_reforzada(mn, env / 2, l)
+    veredicto = lambda t: f"reserva {adm / t:.2f} {'OK' if adm / t >= 1.5 else 'INSUFICIENTE'}"   # noqa: E731
+    return "\n".join([
+        f"Momento flector en la raíz: {m1:.1f} N·m a 1 g; {mn:.0f} N·m a {n:g} g ({m:.2f} kg)",
+        f"Tubo Ø{od}/{di} solo:  {solo:.0f} MPa a {n:g} g, {veredicto(solo)}; "
+        f"flecha a 1 g {flecha_punta_m(m1, env / 2, l['modulo_e_gpa'], od, di) * 1000:.0f} mm",
+        f"Mismo tubo + tiras de carbono {b['ancho_mm']}x{b['espesor_mm']} mm arriba y abajo: tira {tira:.0f} MPa, tubo {tubo:.0f} MPa a {n:g} g, "
+        f"{veredicto(tira)}; flecha a 1 g {seccion_reforzada(m1, env / 2, l)[2] * 1000:.0f} mm",
+        f"Reserva = {adm} MPa supuestos / tensión; se pide >= 1,5. No incluye la unión central, los empalmes, el pandeo ni la cola de las tiras."])
+
+
 def corriente_a(p_w: float, v: float) -> float:
     return p_w / v
 
@@ -594,7 +649,7 @@ def main(argv=None) -> int:
               f"adelanto {x:.1f} m (sin viento)")
         return 0
     tablas = {"empuje": tabla_empuje, "crucero": tabla_crucero, "masas": tabla_masas, "electrico": tabla_electrico,
-              "diseno": tabla_diseno, "estabilidad": tabla_estabilidad}
+              "diseno": tabla_diseno, "estabilidad": tabla_estabilidad, "estructura": tabla_estructura}
     if cmd == "todo":
         for n, f in tablas.items():
             print(f"=== {n} ===\n{f(d)}\n")

@@ -57,7 +57,7 @@ revisa que la cuerda esté en mm y el perfil cargado correctamente.
 
 Descarga desde **openvsp.org**. Se trabaja con un panel de componentes ("geometry browser"): añade un
 **Wing** (3000 × 300 mm, perfil Clark Y), un **Fuselage** (~1400 mm incluido el motor), un estabilizador
-horizontal (600 × 320 mm) y uno vertical (250 × 600 mm), colócalos con las cotas de la tabla 2.2 del
+horizontal (600 × 320 mm) y uno vertical en trapecio (400 mm de alto, cuerda 460 → 290 mm), colócalos con las cotas de la tabla 2.2 del
 [informe](../02-diseno-aerodinamico-estructural.md) y mira el modelo desde arriba y de lado. Sirve para
 **detectar a simple vista** errores de colocación (cola desalineada, hélice demasiado baja). No necesitas
 más.

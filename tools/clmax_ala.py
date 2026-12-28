@@ -5,7 +5,7 @@ curva CL(α) 2D (con pérdida) y el ala se resuelve con herraduras de vórtices 
 
     python tools/clmax_ala.py
 
-Requiere: pip install neuralfoil. El resultado es tan bueno como el polar 2D (surrogate de XFoil):
+Requiere numpy y, sin polar de XFoil, NeuralFoil (tools/requirements-analisis.txt). El resultado es tan bueno como el polar 2D (surrogate de XFoil):
 **no sustituye a XFoil/XFLR5**.
 """
 from __future__ import annotations
@@ -16,12 +16,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from polar_2d import RUTA_PERFIL, leer_perfil, NU_AIRE, V as V_ANALISIS, CUERDA  # noqa: E402
-
-try:
-    import neuralfoil as nf
-except ImportError:  # pragma: no cover
-    sys.exit("Falta neuralfoil: pip install neuralfoil")
+from polar_2d import RUTA_PERFIL, importar_neuralfoil, leer_perfil, NU_AIRE, V as V_ANALISIS, CUERDA  # noqa: E402
 
 ENVERGADURA = 3.0
 N_SEMI = 30          # estaciones por semiala
@@ -45,7 +40,7 @@ def tabla_polar_xfoil(*archivos: str):
 def tabla_polar(re: float, n_crit: float = 9.0, model: str = "xlarge"):
     coords = leer_perfil(RUTA_PERFIL)
     alfas = np.arange(-10, 26.01, 0.25)
-    r = nf.get_aero_from_coordinates(coords, alfas, re, n_crit=n_crit, model_size=model)
+    r = importar_neuralfoil().get_aero_from_coordinates(coords, alfas, re, n_crit=n_crit, model_size=model)
     return alfas, np.asarray(r["CL"])
 
 

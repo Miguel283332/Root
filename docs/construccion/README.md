@@ -15,7 +15,7 @@ citan desde otras secciones.
 | [9.2d Estabilidad y mandos](9.2d-estabilidad-y-mandos.md) | (incl.) | Margen estático, equilibrado, alerones, elevador y timón | Margen ≥ 8 % MAC; XFLR5 por confirmar |
 | [9.3 Ala](9.3-ala.md) | 14–18 | Corte con hilo caliente, larguero, unión, cubierta | Alabeo ≤ 3 mm; ≤ 0,8 kg |
 | [9.4 Fuselaje, cola y motor](9.4-fuselaje-cola-y-motor.md) | 6–8 | Caja, botalón, empenaje, soporte del motor | Sin holgura; motor alineado (< 1°) |
-| [9.4b Tren de aterrizaje](9.4b-tren-de-aterrizaje.md) | 2–3 | Triciclo fijo, ruedas 80–90 mm | Nivelado; hélice ≥ 50 mm del suelo |
+| [9.4b Tren de aterrizaje](9.4b-tren-de-aterrizaje.md) | 2–3 | Triciclo fijo, ruedas 80–90 mm | Nivelado; hélice ≥ 100 mm del suelo |
 | [9.5 Tolva y tambor](9.5-tolva-y-tambor.md) | 6–8 | Imprimir, montar, probar en seco | 10 pulsos = 10 bolas |
 | [9.6 Electrónica de fase 1](9.6-electronica-fase-1.md) | 8–10 | ESP32 + PCA9685, failsafe, armado | Emisora apagada → motor parado |
 | [9.7 Pruebas de banco](9.7-pruebas-de-banco.md) | (incl.) | ESC, servos, tolva, empuje, corriente | Curva empuje–gas medida |
